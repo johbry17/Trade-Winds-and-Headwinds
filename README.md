@@ -9,6 +9,25 @@ A data study of the U.S. Virgin Islands' tourism economy, examining its response
 **Field Note:** [Read the published study](https://johbry17.github.io/Trade-Winds-and-Headwinds/)  
 **Repository:** [GitHub](https://github.com/johbry17/Trade-Winds-and-Headwinds)
 
+## Contents
+
+- [The study](#the-study)
+- [Explore the Field Note](#explore-the-field-note)
+- [Findings at a glance](#findings-at-a-glance)
+- [Selected analysis](#selected-analysis)
+- [Research design](#research-design)
+- [Figures](#figures)
+- [Data sources](#data-sources)
+- [Data quality and limitations](#data-quality-and-limitations)
+- [Repository and reproducibility](#repository-and-reproducibility)
+  - [Environment](#environment)
+  - [Analysis workflow](#analysis-workflow)
+  - [Data pipeline and R visualization](#data-pipeline-and-r-visualization)
+  - [R directory](#r-directory)
+  - [Dependencies](#dependencies)
+- [License](#license)
+- [Author](#author)
+
 ---
 
 ## The study
@@ -83,6 +102,36 @@ Selected indicators are indexed to 2016, the last full year before the 2017 hurr
 The study does not use the overnight-tourist series. Air visitors and cruise passengers are retained as separate published arrival measures. They should not be interpreted as equivalent measures of visitor duration, spending, or economic contribution.
 
 See [Methods](https://johbry17.github.io/Trade-Winds-and-Headwinds/reports/methodology.html) for the full research design and analytical decisions.
+
+## Figures
+
+**Visitor arrivals, 2000–2024.**
+
+![USVI air visitors and cruise passengers from 2000 to 2024, with the 2017 hurricanes and 2020 pandemic marked, light theme.](figures/publication/figOV_arrivals_light.png#gh-light-mode-only)
+![USVI air visitors and cruise passengers from 2000 to 2024, with the 2017 hurricanes and 2020 pandemic marked, dark theme.](figures/publication/figOV_arrivals_dark.png#gh-dark-mode-only)
+
+*Visitor arrivals followed different paths through the two disruptions. By 2024, air arrivals had exceeded their 2016 level, while cruise passengers remained below it.*
+
+**Hotel room-nights by island group, 2016–2024.**
+
+![Hotel room-nights available and occupied on St. Thomas–St. John and St. Croix, indexed to 2016, light theme.](figures/publication/fig05_island_hotel_light.png#gh-light-mode-only)
+![Hotel room-nights available and occupied on St. Thomas–St. John and St. Croix, indexed to 2016, dark theme.](figures/publication/fig05_island_hotel_dark.png#gh-dark-mode-only)
+
+*The territory-wide accommodation shortfall is concentrated on St. Thomas and St. John. By 2024, available room-nights had reached 75% of their 2016 level there, compared with 95% on St. Croix.*
+
+**Employment trends across data sources.**
+
+![Comparison of USVI employment trends from multiple sources, indexed to 2016, light theme.](figures/publication/fig07a_employment_sources_light.png#gh-light-mode-only)
+![Comparison of USVI employment trends from multiple sources, indexed to 2016, dark theme.](figures/publication/fig07a_employment_sources_dark.png#gh-dark-mode-only)
+
+*Employment sources cover different industries and worker populations, but their indexed trends help show the scale and persistence of the post-hurricane shortfall.*
+
+**The recovery, across indicators.**
+
+![Six USVI visitor-economy indicators indexed independently to their 2016 levels, showing different recovery trajectories, light theme.](figures/publication/fig10_recovery_light.png#gh-light-mode-only)
+![Six USVI visitor-economy indicators indexed independently to their 2016 levels, showing different recovery trajectories, dark theme.](figures/publication/fig10_recovery_dark.png#gh-dark-mode-only)
+
+*There is no single recovery curve. Visitor activity, accommodation, employment, industry output, and park visitation reached different levels by their latest available observations. Those observations do not all refer to the same year.*
 
 ## Data sources
 

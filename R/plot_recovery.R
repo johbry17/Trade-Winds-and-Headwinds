@@ -78,7 +78,7 @@ plot_overview_recovery <- function(mode = "light") {
   ov_series <- c("Air visitors", "Cruise", "Hotel rooms", "L&H employment")
 
   df <- .build_recovery_data(ov_series) |>
-    filter(year >= 2012)
+    filter(year >= 2012, year <= 2025)
 
   series_colors <- c(
     "Air visitors"   = pal$air_visitors,
@@ -95,7 +95,7 @@ plot_overview_recovery <- function(mode = "light") {
       ep_label = paste0(series, " (", year, ")"),
       nudge_y  = case_when(
         series == "Air visitors"   ~  4,
-        series == "Cruise"         ~ -4,
+        series == "Cruise"         ~  4,
         series == "Hotel rooms"    ~ -4,
         series == "L&H employment" ~  3,
         TRUE ~ 0

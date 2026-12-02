@@ -77,7 +77,8 @@ plot_gdp_af <- function(mode = "light") {
     labs(
       x       = NULL,
       y       = "Index (2016 = 100)",
-      title   = "Territorial GDP and Industry Output Diverged After 2017",
+      title   = "The Wider Economy Recovered; Accommodation and Food Services Did Not",
+      subtitle = "Real territorial GDP and real A&F value added, independently indexed to 2016 = 100",
       caption = source_note(paste0(
         "Source: BEA USVI GDP and industry tables; both series in real chained dollars. ",
         "GDP through 2022; A&F value added through 2021."
@@ -132,7 +133,8 @@ plot_af_share <- function(mode = "light") {
     labs(
       x       = NULL,
       y       = "Approximate share of nominal GDP (%)",
-      title   = "Accommodation and Food Services as a Share of Nominal GDP",
+      title   = "Accommodation and Food Services Lost Ground in the Wider Economy",
+      subtitle = "A&F value added as a share of nominal territorial GDP; not a measure of tourism's total contribution",
       caption = source_note(
         "Source: BEA nominal A&F value added divided by nominal GDP; approximate industry share only"
       )

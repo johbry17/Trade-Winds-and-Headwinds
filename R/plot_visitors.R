@@ -137,6 +137,15 @@ plot_arrivals_comparison <- function(mode = "light") {
 
   long <- long |>
     mutate(series = factor(series, levels = series_order))
+  
+  anchor_points <- long |>
+    filter(
+      !is.na(value),
+      series != "World Bank international arrivals"
+    ) |>
+    group_by(series) |>
+    filter(year == 2016 | year == 2024) |>
+    ungroup()
 
   endpoints <- long |>
     filter(!is.na(value)) |>
@@ -146,7 +155,7 @@ plot_arrivals_comparison <- function(mode = "light") {
     mutate(
       nudge_y = case_when(
         series == "Air visitors" ~ 80,
-        series == "Cruise passengers" ~ -80,
+        series == "Cruise passengers" ~ 80,
         series == "Total visitors" ~ 60,
         series == "World Bank international arrivals" ~ 45,
         TRUE ~ 0
@@ -182,6 +191,12 @@ plot_arrivals_comparison <- function(mode = "light") {
       aes(linewidth = series, linetype = series),
       na.rm = TRUE
     ) +
+    geom_point(
+      data = anchor_points,
+      aes(x = year, y = value, color = series),
+      size = 2,
+      na.rm = TRUE
+    ) +
     scale_color_manual(values = colors) +
     scale_linewidth_manual(values = widths, guide = "none") +
     scale_linetype_manual(values = linetypes, guide = "none") +
@@ -199,7 +214,7 @@ plot_arrivals_comparison <- function(mode = "light") {
       # start x-axis with year 2000
       limits = c(2000, NA),
       breaks = seq(2000, 2024, 4),
-      expand = expansion(mult = c(0.01, 0.24))
+      expand = expansion(mult = c(0.01, 0.16))
     ) +
     scale_y_continuous(
       labels = label_comma(),
@@ -208,8 +223,8 @@ plot_arrivals_comparison <- function(mode = "light") {
     labs(
       x = NULL,
       y = "Annual arrivals (thousands)",
-      title = "Visitor Arrivals Across Two Statistical Sources",
-      subtitle = "World Bank international arrivals are a distinct measure, not a direct equivalent of USVIBER total visitors",
+      title = "Air Arrivals Recovered; Cruise Arrivals Have Not",
+      subtitle = "World Bank international arrivals are a distinct measure, but closely track USVIBER total visitors",
       caption = source_note(
         paste(
           "Sources: USVIBER Annual Tourism Indicators (TOUR24, TOUR10);",
@@ -241,23 +256,42 @@ plot_expenditure <- function(mode = "light") {
     mutate(
       series = recode(series,
         expenditures_total      = "Nominal",
-        expenditures_total_real = "Approx. 2016 USD"
+        expenditures_total_real = "Real (2016 USD)"
       )
     )
 
   # Label each line near its 2024 value
   mid_labels <- long |> filter(year == 2024, !is.na(value))
 
+  # add a horizontal line at 2016 level
+  hline_2016 <- long |> filter(year == 2016, series == "Real (2016 USD)") |> pull(value)
+
   p <- ggplot(long, aes(x = year, y = value, color = series, linetype = series)) +
     geom_line(linewidth = 1.1, na.rm = TRUE) +
+    geom_hline(
+      yintercept = hline_2016,
+      linetype = "solid",
+      color = pal$benchmark,
+      linewidth = 0.5
+    ) +
+    annotate(
+      "text",
+      x = 2000,
+      y = hline_2016,
+      label = "2016 level",
+      color = pal$benchmark,
+      hjust = 0,
+      vjust = -0.5,
+      size = 2.9
+    ) +
     scale_linetype_manual(
-      values = c("Nominal" = "solid", "Approx. 2016 USD" = "dashed"),
+      values = c("Nominal" = "solid", "Real (2016 USD)" = "dashed"),
       guide  = "none"
     ) +
     scale_color_manual(
       values = c(
         "Nominal"          = pal$total,
-        "Approx. 2016 USD" = pal$total
+        "Real (2016 USD)" = pal$total
       ),
       guide = "none"
     ) +
@@ -280,7 +314,8 @@ plot_expenditure <- function(mode = "light") {
     labs(
       x       = NULL,
       y       = "Expenditure (millions USD)",
-      title   = "Total Visitor Expenditure: Nominal and Approximate 2016 Dollars",
+      title   = "Visitor Spending Nears Its 2016 Level in Dollars, Not Purchasing Power",
+      subtitle = "Nominal expenditure in current dollars; real expenditure approximated using mainland CPI to adjust for inflation",
       caption = source_note(
         "Source: USVIBER; mainland CPI-U used as an inflation proxy. Real values are approximate."
       )
@@ -293,5 +328,90 @@ plot_expenditure <- function(mode = "light") {
 }
 
 
+
 # ---------------------------------------------------------------------------
-# Fig 1 — Visitor arrivals
+# Fig 2a — VIIS recreation visits — Visitor Activity section
+# ---------------------------------------------------------------------------
+plot_nps_visits <- function(mode = "light") {
+  pal <- tw_palette(mode)
+
+  df <- read_csv(
+    "data/processed/nps_viis.csv",
+    show_col_types = FALSE
+  ) |>
+    mutate(
+      year = as.integer(year),
+      recreation_visitors = as.numeric(recreation_visitors)
+    ) |>
+    filter(
+      !is.na(year),
+      !is.na(recreation_visitors),
+      year <= 2025
+    ) |>
+    arrange(year)
+
+    # Annotate 2016 and endpoint with text labels
+    ann_points <- df |>
+      filter(year %in% c(2016, 2025)) |>
+      mutate(
+        label = paste0(
+          year, ":\n",
+          scales::label_number(scale = 1e-6, suffix = "M", accuracy = 0.01)(
+            recreation_visitors
+          )
+        ),
+        hjust = if_else(year == 2016, -0.1, 1.1),
+      )
+
+  p <- ggplot(
+    df,
+    aes(x = year, y = recreation_visitors)
+  ) +
+    geom_point(
+      data = ann_points,
+      aes(x = year, y = recreation_visitors),
+      color = pal$nps_viis,
+      size = 2.4
+    ) +
+    geom_text(
+      data = ann_points,
+      aes(
+        x = year,
+        y = recreation_visitors,
+        label = label,
+        vjust = -0.35,
+        hjust = hjust
+      ),
+      color = pal$nps_viis,
+      size = 2.9,
+    ) +
+    geom_line(
+      color = pal$nps_viis,
+      linewidth = 1
+    ) +
+    scale_x_continuous(
+      breaks = breaks_pretty(n = 8),
+      expand = expansion(mult = c(0.01, 0.03))
+    ) +
+    scale_y_continuous(
+      labels = label_comma(),
+      expand = expansion(mult = c(0.02, 0.08))
+    ) +
+    labs(
+      x = NULL,
+      y = "Annual recreation visits",
+      title = "National Park Visits Have Surpassed Their 2016 Level",
+      subtitle = "NPS recreation visits are not territory-wide tourist arrivals",
+      caption = source_note(
+        paste(
+          "Source: National Park Service IRMA.",
+          "NPS counting methodology was adjusted in 2022."
+        )
+      )
+    ) +
+    theme_tw(mode)
+
+  p <- add_shocks(p, mode = mode)
+
+  p
+}

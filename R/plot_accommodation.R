@@ -64,9 +64,10 @@ plot_capacity <- function(mode = "light") {
     labs(
       x       = NULL,
       y       = "Hotel / guestrooms",
-      title   = "Accommodation Counts Measured by Two Distinct Sources",
+      title   = "The Territory Has Fewer Hotel Rooms Than It Did in 2016",
+      subtitle = "USVIBER annual hotel inventory and the U.S. Census Bureau's Economic Census guestroom snapshots",
       caption = source_note(
-        "Source: USVIBER annual survey (continuous line); U.S. Census Economic Census (diamond points, different population)"
+        "Source: USVIBER annual survey (continuous line); U.S. Census Bureau's Economic Census (diamond points, different population)"
       )
     ) +
     theme_tw(mode)
@@ -151,7 +152,8 @@ plot_occupancy <- function(mode = "light") {
     labs(
       x       = NULL,
       y       = "Occupancy (%)",
-      title   = "Occupancy Rose on a Smaller Inventory — Three Related Measures",
+      title   = "Hotel Occupancy Rose as Room Inventory Shrunk",
+      subtitle = "Three measures of occupancy, with different reporting populations and methods",
       caption = source_note(
         "Source: USVIBER annual indicator (solid); USVIBER hotel PDF reports (dashed); calculated from room-nights (dotted)"
       )
@@ -403,9 +405,10 @@ plot_island_hotel <- function(mode = "light") {
       heights = c(1, 1)
     ) +
     plot_annotation(
-      title = "STX Capacity Recovered; STT Capacity Has Not",
+      title = "St. Croix Room Capacity Nearly Recovered; St. Thomas–St. John Did Not",
+      subtitle = "Available and occupied room-nights indexed to 2016 = 100",
       caption = source_note(
-        "Source: USVIBER hotel PDF reports; available and occupied room-nights indexed separately to 2016 = 100."
+        "Source: USVIBER hotel PDF reports."
       ),
       theme = theme_tw(mode) +
         theme(

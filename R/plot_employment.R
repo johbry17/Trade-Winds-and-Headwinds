@@ -61,7 +61,7 @@ plot_fred_employment <- function(mode = "light") {
     labs(
       x       = NULL,
       y       = "Employees (jobs)",
-      title   = "Broad L&H Employment Recovered Only in Part",
+      title   = "Leisure and Hospitality Employment Remains Below Its 2016 Level",
       caption = source_note(
         "Source: FRED/BLS USVI Leisure & Hospitality (NAICS 71+72); annual values are means of monthly SA observations"
       )
@@ -184,6 +184,9 @@ plot_employment_comparison <- function(mode = "light") {
 
   census_color <- if (mode == "light") "#76568f" else "#bc94db"
 
+  # Add horizontal line at 2016 level for QCEW data
+  hline_2016 <- qcew_clean |> filter(year == 2016) |> pull(annual_avg_emplvl)
+
   p <- ggplot() +
     geom_line(
       data = qcew_clean,
@@ -194,6 +197,12 @@ plot_employment_comparison <- function(mode = "light") {
       ),
       linewidth = 1.1,
       na.rm = TRUE
+    ) +
+    geom_hline(
+      yintercept = hline_2016,
+      linetype = "solid",
+      color = pal$benchmark,
+      linewidth = 0.5
     ) +
     geom_point(
       data = cens_72,
@@ -240,9 +249,10 @@ plot_employment_comparison <- function(mode = "light") {
     labs(
       x = NULL,
       y = "Employment (jobs)",
-      title = "Two Measures of Accommodation & Food Services Employment",
+      title = "Two Sources Show a Smaller Accommodation and Food Services Workforce",
+      subtitle = "BLS QCEW and the U.S. Census Bureau's Economic Census describe different slices of the labor market",
       caption = source_note(
-        "Source: BLS QCEW (UI-covered jobs, annual average); U.S. Census Economic Census, NAICS 72 (March payroll snapshot).\nDifferent populations and reference periods."
+        "Source: BLS QCEW (UI-covered jobs, annual average); U.S. Census Bureau's Economic Census, NAICS 72 (March payroll snapshot).\nDifferent populations and reference periods."
       ),
       color = NULL
     ) +
@@ -251,6 +261,7 @@ plot_employment_comparison <- function(mode = "light") {
       legend.position = "bottom"
     )
 
+  p <- add_benchmark(p, y = hline_2016, label = "2016 QCEW level", mode = mode)
   add_shocks(p, mode = mode)
 }
 
@@ -384,8 +395,8 @@ plot_employment_sources <- function(mode = "light") {
     labs(
       x = NULL,
       y = "Employment index (2016 = 100)",
-      title = "Employment Trends Across Three Sources",
-      subtitle = "Each series is indexed to its own 2016 employment level",
+      title = "Three Sources, One Broad Pattern: Employment Remains Below Baseline",
+      subtitle = "Each series is indexed to its own 2016 employment level; definitions and coverage differ",
       caption = source_note(
         paste(
           "Sources: FRED/BLS, USVIBER Annual Tourism Indicators, and BLS QCEW.",

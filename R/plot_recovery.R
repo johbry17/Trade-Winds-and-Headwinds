@@ -192,6 +192,7 @@ plot_2021_recovery_snapshot <- function(mode = "light") {
       "Total arrivals",
       "Air visitors",
       "Cruise passengers",
+      "Visitor spending, nominal",
       "Hotel rooms",
       "L&H employment",
       "A&F real value added",
@@ -201,6 +202,7 @@ plot_2021_recovery_snapshot <- function(mode = "light") {
       "Visitor activity",
       "Visitor activity",
       "Visitor activity",
+      "Visitor spending",
       "Accommodation",
       "Employment",
       "Economic output",
@@ -210,6 +212,7 @@ plot_2021_recovery_snapshot <- function(mode = "light") {
       index_value(visitors, total_visitors),
       index_value(visitors, air_visitors),
       index_value(visitors, cruise_passengers),
+      index_value(visitors, expenditures_total),
       index_value(visitors, hotel_rooms),
       index_value(fred, emp_sa_avg),
       index_value(af, af_real),
@@ -223,6 +226,7 @@ plot_2021_recovery_snapshot <- function(mode = "light") {
     "Total arrivals"       = pal$total,
     "Air visitors"         = pal$air_visitors,
     "Cruise passengers"    = pal$cruise,
+    "Visitor spending, nominal" = pal$nps_viis,
     "Hotel rooms"          = pal$rooms,
     "L&H employment"       = pal$employment,
     "A&F real value added"  = pal$value_added,
@@ -233,7 +237,8 @@ plot_2021_recovery_snapshot <- function(mode = "light") {
     "Visitor activity",
     "Accommodation",
     "Employment",
-    "Economic output"
+    "Economic output",
+    "Visitor spending"
   )
 
   # Group and order rows
@@ -289,8 +294,8 @@ plot_2021_recovery_snapshot <- function(mode = "light") {
     labs(
       x = "% of 2016 level",
       y = NULL,
-      title = "The Tourism Economy in 2021",
-      subtitle = "Selected indicators relative to their 2016 levels"
+      title = "	The Tourism Economy in 2021, Last Year for A&F Value Added",
+      subtitle = "Selected indicators indexed to 2016 = 100; 2021 is the latest available year for A&F value-added data"
     ) +
     theme_tw(mode) +
     theme(
@@ -401,7 +406,6 @@ plot_2021_recovery_snapshot <- function(mode = "light") {
   visitors <- read_csv("data/processed/visitors_annual.csv", show_col_types = FALSE)
   fred <- read_csv("data/processed/employment_fred_annual.csv", show_col_types = FALSE)
   af <- read_csv("data/processed/bea_af_real.csv", show_col_types = FALSE)
-  nps <- read_csv("data/processed/nps_viis.csv", show_col_types = FALSE)
 
   index_series <- function(year, value, base_year = 2016) {
     base_row <- value[year == base_year]
@@ -418,20 +422,37 @@ plot_2021_recovery_snapshot <- function(mode = "light") {
   }
 
   bind_rows(
+    # Visitor arrivals
     data.frame(
       year = visitors$year,
       value = visitors$air_visitors,
       series = "Air visitors",
-      group = "Visitor activity"
+      group = "Visitor arrivals"
     ) |> mutate(index = index_series(year, value)),
 
     data.frame(
       year = visitors$year,
       value = visitors$cruise_passengers,
       series = "Cruise passengers",
-      group = "Visitor activity"
+      group = "Visitor arrivals"
     ) |> mutate(index = index_series(year, value)),
 
+    # Visitor expenditures
+    data.frame(
+      year = visitors$year,
+      value = visitors$expenditures_total,
+      series = "Visitor spending, nominal",
+      group = "Visitor expenditure"
+    ) |> mutate(index = index_series(year, value)),
+
+    data.frame(
+      year = visitors$year,
+      value = visitors$expenditures_total_real,
+      series = "Visitor spending, real (approx.)",
+      group = "Visitor expenditure"
+    ) |> mutate(index = index_series(year, value)),
+
+    # Accommodation
     data.frame(
       year = visitors$year,
       value = visitors$hotel_rooms,
@@ -439,6 +460,7 @@ plot_2021_recovery_snapshot <- function(mode = "light") {
       group = "Accommodation"
     ) |> mutate(index = index_series(year, value)),
 
+    # Labor and industry
     data.frame(
       year = fred$year,
       value = fred$emp_sa_avg,
@@ -451,13 +473,6 @@ plot_2021_recovery_snapshot <- function(mode = "light") {
       value = af$af_real,
       series = "A&F value added",
       group = "Labor and industry"
-    ) |> mutate(index = index_series(year, value)),
-
-    data.frame(
-      year = nps$year,
-      value = as.numeric(nps$recreation_visitors),
-      series = "NPS recreation visits",
-      group = "Recreation"
     ) |> mutate(index = index_series(year, value))
   ) |>
     filter(
@@ -478,16 +493,17 @@ plot_recovery <- function(mode = "light") {
   series_colors <- c(
     "Air visitors"          = pal$air_visitors,
     "Cruise passengers"     = pal$cruise,
+    "Visitor spending, nominal" = pal$nps_viis,
+    "Visitor spending, real (approx.)" = pal$total,
     "Hotel rooms"            = pal$rooms,
     "L&H employment"         = pal$employment,
-    "A&F value added"        = pal$value_added,
-    "NPS recreation visits"  = pal$nps_viis
+    "A&F value added"        = pal$value_added
   )
 
   group_order <- c(
-    "Visitor activity",
+    "Visitor arrivals",
     "Accommodation",
-    "Recreation",
+    "Visitor expenditure",
     "Labor and industry"
   )
 
@@ -520,10 +536,11 @@ plot_recovery <- function(mode = "light") {
       values = c(
         "Air visitors" = 16,
         "Cruise passengers" = 16,
+        "Visitor spending, nominal" = 16,
+        "Visitor spending, real (approx.)" = 16,
         "Hotel rooms" = 18,
         "L&H employment" = 15,
-        "A&F value added" = 0,
-        "NPS recreation visits" = 17
+        "A&F value added" = 0
       )
     ) +
     scale_x_continuous(
@@ -568,10 +585,11 @@ plot_recovery <- function(mode = "light") {
         levels = c(
           "Air visitors",
           "Cruise passengers",
+          "Visitor spending, nominal",
+          "Visitor spending, real (approx.)",
           "Hotel rooms",
           "L&H employment",
-          "A&F value added",
-          "NPS recreation visits"
+          "A&F value added"
         )
       )
     ) |>
@@ -582,10 +600,11 @@ plot_recovery <- function(mode = "light") {
         as.character(series),
         "Air visitors" = pal$air_visitors,
         "Cruise passengers" = pal$cruise,
+        "Visitor spending, nominal" = pal$nps_viis,
+        "Visitor spending, real (approx.)" = pal$total,
         "Hotel rooms" = pal$rooms,
         "L&H employment" = pal$employment,
-        "A&F value added" = pal$value_added,
-        "NPS recreation visits" = pal$nps_viis
+        "A&F value added" = pal$value_added
       )
     )
 
@@ -617,13 +636,13 @@ plot_recovery <- function(mode = "light") {
     ) +
     scale_color_identity(guide = "none") +
     scale_x_continuous(
-      breaks = seq(80, 120, 20),
+      breaks = seq(60, 120, 20),
       expand = expansion(mult = c(0.12, 0.18))
     ) +
     labs(
       x = "Latest observation, % of 2016",
       y = NULL,
-      title = "Latest observations",
+      title = "Latest available observations",
       subtitle = "Endpoint years differ; no single common-year comparison"
     ) +
     theme_tw(mode) +
@@ -636,9 +655,14 @@ plot_recovery <- function(mode = "light") {
   trajectory / endpoints_plot +
     plot_layout(heights = c(2.25, 1)) +
     plot_annotation(
-      title = "Uneven Recovery: Common Index, Different Concepts and Observation Years",
+      title = "Visitors Returned Faster Than the Tourism Economy Recovered",
+      subtitle = "Selected indicators indexed independently to 2016 = 100; latest available observation for each series",
       caption = source_note(
-        "Source: USVIBER, FRED/BLS, BEA, NPS IRMA. Each series is independently indexed to 2016 = 100."
+        paste(
+          "Source: USVIBER, FRED/BLS, BEA.",
+          "Each series is independently indexed to 2016 = 100.",
+          "Real visitor expenditure is approximate, adjusted using mainland CPI-U."
+        )
       ),
       theme = theme_tw(mode) +
         theme(
@@ -656,6 +680,3 @@ plot_recovery <- function(mode = "light") {
         )
     )
 }
-
-# ---------------------------------------------------------------------------
-# Internal helper: build the indexed recovery data frame

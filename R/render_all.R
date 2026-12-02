@@ -52,6 +52,7 @@ figures <- list(
   list(name = "figOV_arrivals",             fn = plot_arrivals),
   list(name = "fig01_arrivals",             fn = plot_arrivals_comparison),
   list(name = "fig02_expenditure",          fn = plot_expenditure),
+  list(name = "fig02a_nps_visits",          fn = plot_nps_visits),
   list(name = "fig03_capacity",             fn = plot_capacity),
   list(name = "fig04_occupancy",            fn = plot_occupancy),
   list(name = "fig05_island_hotel",         fn = plot_island_hotel, height = 9),

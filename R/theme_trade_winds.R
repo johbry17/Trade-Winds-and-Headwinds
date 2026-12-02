@@ -13,7 +13,7 @@ theme_tw <- function(mode = "light", base_size = 11.5) {
       panel.background = element_rect(fill = pal$panel_bg, color = NA),
 
       # Gridlines
-      panel.grid.major.y = element_line(color = pal$grid_major_y, linewidth = 0.5),
+      panel.grid.major.y = element_line(color = pal$grid_major_y, linewidth = 0.25),
       panel.grid.major.x = element_blank(),
       panel.grid.minor   = element_blank(),
 

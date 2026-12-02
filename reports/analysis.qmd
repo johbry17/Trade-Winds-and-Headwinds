@@ -5,32 +5,15 @@ execute:
   cache: false
 ---
 
-```{python}
-#| echo: false
-#| output: false
-import pandas as pd
-from pathlib import Path
-PROC = Path("../data/processed")
+The 2017 hurricanes and the COVID-19 pandemic disrupted different parts of the U.S. Virgin Islands' tourism economy. This analysis examines four parts of the tourism economy: visitor activity, accommodation, employment, and economic output. Within each, multiple measures help distinguish the return of visitors from the recovery of the businesses, infrastructure, and economic activity that support them.
 
-visitors   = pd.read_csv(PROC / "visitors_annual.csv")
-fred       = pd.read_csv(PROC / "employment_fred_annual.csv")
-bea_af     = pd.read_csv(PROC / "bea_af_real.csv")
-bea_gdp    = pd.read_csv(PROC / "bea_gdp_real.csv")
-bea_share  = pd.read_csv(PROC / "bea_af_share.csv")
-qcew       = pd.read_csv(PROC / "employment_qcew.csv")
-nps        = pd.read_csv(PROC / "nps_viis.csv")
-hotel      = pd.read_csv(PROC / "hotel_annual.csv")
-```
+The central question is whether the return of visitors has been matched by a recovery in the businesses, infrastructure, and economic activity that support tourism. The evidence suggests it has not. Arrivals have approached or exceeded their 2016 levels, while hotel capacity, employment, and industry output remain below them.
 
-This report examines five related dimensions of the USVI tourism economy across two shocks — Hurricanes Irma and Maria in September 2017, and the COVID-19 pandemic beginning in 2020. The central question is whether the tourism economy returned to its former scale after those disruptions, or whether visitor activity recovered while the operational and economic infrastructure supporting it remained smaller.
+The comparisons use 2016 as the pre-hurricane baseline. It is a useful reference, but not a measure of a historically healthy economy: real territorial GDP had already fallen roughly one-third from its 2008 peak by 2015. Returning to 2016, then, would not mean returning to the economy the territory once had.
 
-The five dimensions examined are: **visitor demand** (did visitors return, in what numbers and by what modes?); **accommodation capacity** (did the physical stock of overnight accommodation rebuild?); **accommodation utilization** (how intensively was remaining capacity used?); **employment** (did the labor market supporting tourism-adjacent industries recover?); and **economic output** (did activity in a visitor-relevant industry, and in the broader territorial economy, return to pre-hurricane levels?).
+The analysis is descriptive. It documents changes and divergences across indicators, but cannot isolate the effects of either shock or establish why some parts of the economy recovered more slowly than others.
 
-These dimensions are related but distinct. Visitor flows can recover while accommodation capacity does not. Occupancy can rise while total room-nights available remain lower. Employment can lag behind visitor counts. Economic output can track visitor activity in ways neither arrival counts nor employment figures fully predict. The analysis treats each dimension separately before comparing their trajectories.
-
-**Why multiple sources.** No single dataset captures the tourism economy completely. USVIBER visitor statistics measure demand. USVIBER accommodation surveys and hotel reports measure physical capacity and utilization. FRED, QCEW, the Census Economic Census, and USVIBER employment data provide complementary views of the labor market, each from a different angle of coverage and definition. BEA data supply both an industry-level measure (Accommodation and Food Services value added) and the full territorial economy (GDP). NPS visitation is a supplementary recreation signal. Where sources measure related phenomena, the analysis compares their trajectories; where they diverge, it examines whether the divergence reflects the economy or the limits of measurement.
-
-**The 2016 baseline.** Each indicator is compared to its 2016 value, the last full year before the September 2017 hurricanes. 2016 is a useful pre-hurricane reference, not necessarily a healthy or historically representative economic benchmark. BEA real GDP had already fallen 33% from its 2008 peak before the hurricanes arrived. Recovery relative to 2016 describes recovery from a specific depressed baseline, not a return to any broader historical norm.
+> **Why multiple sources.** The same part of the tourism economy is often measured in more than one way. Visitor arrivals, for example, can be checked against a separate World Bank series. Hotel occupancy can be calculated from room-nights or taken from published industry figures. Employment can be examined through federal labor statistics, territorial reports, and the Economic Census. These sources don't always agree exactly: they may cover different populations, use different definitions, or capture different points in time. Comparing them helps distinguish a consistent pattern from one that depends on a particular source or measure. Where figures diverge, the differences are worth examining rather than averaging away.
 
 ---
 
@@ -39,53 +22,71 @@ These dimensions are related but distinct. Visitor flows can recover while accom
 Section 1 of 5
 :::
 :::
-# Visitor activity
+# Visitors
 
 :::{.analytical-question}
-How did the scale and composition of visitor arrivals change across the 2017 and 2020 shocks? The answer requires keeping published arrival measures separate.
+Did visitor demand recover, and does the answer depend on how visitors arrive?
 :::
 
-:::{.section-intro}
-USVIBER publishes total visitors, air visitors, and cruise passengers as separate series. They are not components of a sum: air visitors and cruise passengers cannot be assumed to add to the published total. The two shocks interrupted these flows in different ways and at different proportions.
-:::
+## Visitor arrivals
+
+USVIBER, the U.S. Virgin Islands Bureau of Economic Research, publishes total visitors, air visitors, and cruise passengers as separate measures. Air and cruise arrivals should not be added to reconstruct the published total; the series do not reliably reconcile. Their trajectories nevertheless reveal important differences in the composition of visitor activity.
 
 ::: {#fig-analysis-arrivals}
 ![](../figures/publication/fig01_arrivals_light.png){.light-content fig-alt="Line chart showing air visitors, cruise passengers, and total arrivals from 2000 to 2024"}
 
 ![](../figures/publication/fig01_arrivals_dark.png){.dark-content fig-alt="Line chart showing air visitors, cruise passengers, and total arrivals from 2000 to 2024"}
 
-Published total visitors is a USVIBER aggregate. It should not be reconstructed from the air and cruise series, which do not reliably sum to the published total. Historical coverage combines TOUR24 (2000, 2010–2024) and TOUR10 (2001–2009 gap-fill). The World Bank international arrivals series (dashed) is a distinct measure that is not equivalent to USVIBER total visitors; it ends in 2019.
+Published USVIBER measures. The World Bank series uses a distinct measure and is not directly comparable, but its broad trajectory closely tracks the USVIBER figures; series ends in 2019.
 :::
 
-Total arrivals fell from 2.585 million in 2016 to 2.143 million in 2018, or 83% of the 2016 level. The 2020 low was not the same as the hurricane interruption: COVID closed cruise shipping and sharply restricted air travel. In 2024, air arrivals were 884,200, 109% of their 2016 level, and cruise passengers were 1.600 million, 90%. The published total was 2.507 million, 97%.
+Total visitors fell from 2.585 million in 2016 to 2.143 million in 2018, or 83% of the baseline. The pandemic produced a different interruption. Between 2019 and 2020, air visitors fell from 653,700 to 352,400, while cruise passengers fell from 1.433 million to 440,400. Cruise arrivals suffered the steeper collapse.
 
-The 2019–2020 comparison clarifies the character of the pandemic. Air visitors fell from 653,700 to 352,400 (54% of the 2019 level), while cruise passengers fell from 1.433 million to 440,400 (31%). Both rebounded, but cruise arrivals had not returned to their 2016 level by 2024.
+By 2024, air visitors had reached 884,200—109% of their 2016 level. Cruise passengers stood at 1.600 million, or 90%; published total visitors reached 2.507 million, or 97%. The total makes the recovery look more uniform than it was. Air arrivals had surpassed their 2016 level; cruise traffic had not.
 
-A relevant complication: cruise arrivals were already in decline before the 2017 hurricanes — 2.08 million in 2014, 1.88 million in 2015, 1.78 million in 2016. The 2024 cruise count of 1.60 million sits below the 2016 level, but the 2016 level itself was part of a declining trend, not a stable pre-hurricane baseline. How much of the continuing cruise shortfall is attributable to the hurricanes, the pandemic, or pre-existing trends in cruise itinerary decisions cannot be established from the USVIBER series alone.
+That cruise shortfall also predates the hurricanes. Cruise arrivals declined from 2.08 million in 2014 to 1.78 million in 2016. In other words, cruise traffic was already losing ground before the hurricanes. The 2024 shortfall reflects a longer decline as well as the disruptions of 2017 and 2020; these data cannot tell us how much each contributed.
 
-**Island-level arrivals reveal different cruise trajectories.** At the island-group level, cruise traffic followed distinct paths. By 2024, STT (St. Thomas–St. John) cruise arrivals were at 90% of their 2016 level. STX (St. Croix) cruise arrivals were at 144% — but STX cruise was well below its early-2000s peaks (240,000+) in 2016, so the percentage reflects a low starting point as much as a strong recovery. The divergence is real but should not be read as STX fully recovering from the 2017 disruption: cruise traffic at both islands remains part of a broader pattern of uneven visitor-mode recovery.
+Island-level figures add another distinction. In 2024, STT cruise arrivals were 90% of their 2016 level; STX arrivals were 144%. But St. Croix's 2016 baseline was already far below its early-2000s peaks of more than 240,000 passengers. The percentage looks impressive partly because the starting point was so low: traffic had grown substantially since 2016, but remained well below its earlier highs.
+
+## Visitor spending
 
 ::: {#fig-analysis-expenditure}
 ![](../figures/publication/fig02_expenditure_light.png){.light-content fig-alt="Line chart showing visitor expenditure nominal and real from 2000 to 2024"}
 
 ![](../figures/publication/fig02_expenditure_dark.png){.dark-content fig-alt="Line chart showing visitor expenditure nominal and real from 2000 to 2024"}
 
-Nominal expenditure in millions of current USD; approximate real series uses mainland CPI-U as an inflation proxy. This is not a USVI-specific purchasing-power estimate.
+Nominal expenditure in current dollars; approximate real expenditure uses mainland CPI-U as an inflation proxy, not a USVI-specific price measure.
 :::
 
-Nominal expenditure recovered to $1.829 billion in 2024, 98% of its 2016 value. In approximate 2016 dollars, it was $1.399 billion, 75% of 2016. That real comparison should be read with care: mainland CPI-U is only a proxy, and USVI expenditure may contain substantial changes in trip composition that a deflator cannot isolate.
+Total visitor expenditure reached $1.829 billion in 2024, 98% of its 2016 nominal value. Adjusted using mainland CPI-U, it was approximately $1.399 billion in 2016 dollars, or 75% of the baseline. The difference is consequential: spending in current dollars had nearly recovered, but its estimated purchasing power had not. This real estimate is approximate. Mainland inflation is only a proxy for price changes in the USVI, and the calculation cannot account for changes in visitor composition or the local cost of providing tourism services.
 
-There is no defensible category-level expenditure breakdown in the available data. The report therefore uses total visitor expenditure only.
+The available expenditure data do not support a reliable category-level breakdown. The analysis therefore uses total visitor expenditure rather than assigning spending to cruise versus air arrival types.
 
-## Visitor scorecard
+## Recreation: Park visits
+
+::: {#fig-analysis-nps-visits}
+![](../figures/publication/fig02a_nps_visits_light.png){.light-content fig-alt="Line chart showing annual recreation visits to Virgin Islands National Park"}
+
+![](../figures/publication/fig02a_nps_visits_dark.png){.dark-content fig-alt="Line chart showing annual recreation visits to Virgin Islands National Park"}
+
+National Park Service recreation visits, not territory-wide tourist arrivals. The counting methodology was adjusted in 2022.
+:::
+
+Visitor arrivals aren't the only way to track activity in the islands. Virgin Islands National Park recorded 15% more recreation visits in 2025 than in 2016, suggesting a strong return of use at one of the territory's major attractions. Park visits aren't equivalent to tourist arrivals: they can include residents, repeat visits, and people staying elsewhere on the islands. The series is best read as supporting evidence, not as another measure of territory-wide tourism demand.
+
+## Arrivals recovered, but composition shifted
+
+Visitor arrivals have largely returned, but the composition of that activity has changed. Air arrivals have surpassed 2016; cruise arrivals remain below it. And nominal expenditure near its former level masks a substantially lower inflation-adjusted estimate.
+
+<!-- ## Visitor scorecard
 
 | Measure | Benchmark | Latest | Value | Interpretation |
 |---|---:|---:|---:|---|
-| Air visitors | 2016 | 2024 | 109% | Above 2016 |
-| Cruise passengers | 2016 | 2024 | 90% | Below 2016 |
-| Total visitors | 2016 | 2024 | 97% | Near 2016 |
-| Total expenditure, nominal | 2016 | 2024 | 98% | Near 2016 |
-| Total expenditure, approx. 2016 USD | 2016 | 2024 | 75% | Below 2016; mainland CPI-U proxy |
+| Air visitors | 2016 | 2024 | 109% | Above baseline |
+| Cruise passengers | 2016 | 2024 | 90% | Below baseline |
+| Total visitors | 2016 | 2024 | 97% | Near baseline |
+| Total expenditure, nominal | 2016 | 2024 | 98% | Near baseline |
+| Total expenditure, approx. 2016 USD | 2016 | 2024 | 75% | Below baseline | -->
 
 ---
 
@@ -94,86 +95,78 @@ There is no defensible category-level expenditure breakdown in the available dat
 Section 2 of 5
 :::
 :::
-# Accommodation capacity and utilization
+# Accommodation
 
 :::{.analytical-question}
-Did hotel capacity return as visitor traffic did, and what does reported occupancy actually establish?
+Has the physical capacity to accommodate visitors recovered at the same rate as visitor demand?
 :::
 
-:::{.section-intro}
-Two distinct data sources measure accommodation capacity. USVIBER's annual survey tracks hotel-room inventory continuously. The Census Economic Census provides establishment and guestroom snapshots at five-year intervals. Their totals differ in ways that cannot be reconciled — they count different populations.
-:::
+## Accommodation capacity
+
+USVIBER's annual survey provides a continuous hotel-room inventory series. The Census Bureau's Economic Census supplies periodic guestroom counts, but covers a different population of businesses. The two sources should be read separately, not combined into one trend.
 
 ::: {#fig-analysis-rooms}
 ![](../figures/publication/fig03_capacity_light.png){.light-content fig-alt="Line chart of USVIBER hotel rooms with Census guestroom snapshot points"}
 
 ![](../figures/publication/fig03_capacity_dark.png){.dark-content fig-alt="Line chart of USVIBER hotel rooms with Census guestroom snapshot points"}
 
-USVIBER hotel rooms: continuous annual survey. Census guestrooms: four snapshots (2007, 2012, 2017, 2022), not connected. The two series represent different populations and should not be combined into a single capacity trend.
+USVIBER annual hotel-room inventory and Census guestroom snapshots. The sources cover different, related populations.
 :::
 
-USVIBER hotel rooms fell from 3,819 in 2016 to 3,127 in 2024, 82% of the earlier level. Census guestroom counts fell from 5,027 in 2012 to 2,039 in 2022. The Census vintages use different guestroom definitions, and the 2017 count is a December 31 post-hurricane snapshot — it is not a pre-hurricane baseline for 2017.
+USVIBER inventory fell from 3,819 hotel rooms in 2016 to 3,127 in 2024—82% of its pre-hurricane level. Census counts also show a substantial reduction, from 5,027 guestrooms in 2012 to 2,039 in 2022. The Census comparison is approximate: the later vintages use a different classification, and the 2017 observation is a December 31 snapshot taken after the hurricanes.
 
-Understanding what occupancy means here requires distinguishing three related quantities. Room inventory is the survey count — 3,127 rooms in 2024. Available room-nights is inventory multiplied across the year — the total capacity actually on offer. Occupied room-nights is how many of those nights were sold. Occupancy is occupied room-nights divided by available. When inventory shrinks, occupancy can rise even if total occupied room-nights fall or stay flat. That is the pattern the data show.
+## Accommodation utilization
+
+Room inventory alone does not show how intensively the remaining capacity is used. For that, available room-nights, occupied room-nights, and occupancy must be distinguished. Occupancy is the share of available room-nights that are occupied. It can rise even as the total number of occupied nights falls, if capacity contracts faster.
 
 ::: {#fig-analysis-occupancy}
 ![](../figures/publication/fig04_occupancy_light.png){.light-content fig-alt="Line chart showing three occupancy measures from 2001 to 2025"}
 
 ![](../figures/publication/fig04_occupancy_dark.png){.dark-content fig-alt="Line chart showing three occupancy measures from 2001 to 2025"}
 
-Three related measures: (1) USVIBER annual indicator occupancy (solid) — 66.3% in 2024; (2) occupancy from individual USVIBER hotel PDF reports (dashed) — 61.0% in 2024; (3) calculated from published room-nights available and occupied (dotted) — 60.3% in 2024. These are distinct series from different USVIBER publications and should not be treated as equivalent.
+Three distinct measures: USVIBER annual indicator occupancy (solid line); occupancy reported in hotel-statistics PDFs (dashed line); and occupancy calculated from room-nights occupied and available (dotted line). Their reporting populations and methods differ.
 :::
 
-The USVIBER annual indicator reached 66.3% in 2024, 9.6 percentage points above the 56.7% reported in 2016. The hotel-specific published rate from PDF reports was 61.0% in 2024. The calculated rate from room-night data was 60.3%. All three show higher utilization in 2024 than in 2016.
+All three occupancy series were higher in 2024 than in 2016. The USVIBER annual indicator rose from 56.7% to 66.3%, an increase of 9.6 percentage points. The hotel-report series reached 61.0%; the rate calculated from room-night data was 60.3%.
 
-Higher utilization on a smaller inventory does not establish whether total occupied room-nights, revenue, or profitability recovered. It means the remaining inventory was used more intensively.
+The measures differ in level, but agree on the direction: the remaining rooms were more heavily occupied. That is evidence of stronger utilization, not necessarily a stronger hotel industry. A smaller inventory can post a higher occupancy rate without selling more room-nights overall—and occupancy alone tells us nothing about revenue or profitability.
 
-## Census guestroom crosswalk
-
-| Year | Guestrooms | Establishments | Basis |
-|---:|---:|---:|---|
-| 2007 | 4,065 | 47 | A10 industry total |
-| 2012 | 5,027 | 54 | A10 industry total |
-| 2017 | 2,624 | 46 | NAPCS 7003825000; December 31, post-hurricane |
-| 2022 | 2,039 | 51 | NAPCS 7003825000 |
-
-## Accommodation scorecard
+<!-- ## Accommodation scorecard
 
 | Measure | Benchmark | Latest | Value | Interpretation |
 |---|---:|---:|---:|---|
 | USVIBER hotel rooms | 2016 | 2024 | 82% | Smaller inventory |
-| Annual indicator occupancy | 2016 rate | 2024 | 66.3%; +9.6 pp | Higher utilization of smaller stock |
-| Hotel PDF report occupancy | 2016 rate | 2024 | 61.0% | Different USVIBER source |
-| Calculated room-night occupancy | 2016 rate | 2024 | 60.3% | Nights occupied / nights available |
-| 2025 occupied room-nights | n/a | 2025 | Not available | Partial reporting only |
+| Annual indicator occupancy | 2016 rate | 2024 | 66.3%; +9.6 pp | Higher utilization |
+| Hotel PDF report occupancy | 2016 rate | 2024 | 61.0% | Separate published measure |
+| Calculated room-night occupancy | 2016 rate | 2024 | 60.3% | Occupied / available nights | -->
 
-## Island-level accommodation: St. Thomas–St. John vs. St. Croix
+## Island differences
 
-The territory-wide shortfall masks a stark geographic difference. By 2024, St. Thomas–St. John available room-nights were 75% of their 2016 level. St. Croix available room-nights were 95%. The territorial deficit is overwhelmingly concentrated on the two northern islands, which absorbed the greatest physical damage from both storms.
+The territory-wide figures conceal a pronounced geographic divide. In 2024, available room-nights on St. Thomas–St. John were 75% of their 2016 level. On St. Croix, they were 95%. Occupied room-nights were 81% and 101%, respectively.
 
 ::: {#fig-analysis-hotel-island}
 ![](../figures/publication/fig05_island_hotel_light.png){.light-content fig-alt="Line chart of STT and STX hotel room-nights indexed to 2016=100"}
 
 ![](../figures/publication/fig05_island_hotel_dark.png){.dark-content fig-alt="Line chart of STT and STX hotel room-nights indexed to 2016=100"}
 
-Room nights available and occupied indexed to 2016 = 100, by island group. STT = St. Thomas–St. John; STX = St. Croix. 2025 occupied room-nights not available. Source: USVIBER hotel PDF reports.
+Available and occupied room-nights indexed to 2016 = 100. STT = St. Thomas–St. John; STX = St. Croix. 2025 occupied room-nights are unavailable.
 :::
 
-By 2024, STT available room-nights were 75% of their 2016 level and occupied room-nights were 81%. STX available room-nights were 95% of 2016, and occupied room-nights were essentially at 2016 (101%).
+Occupancy increased on both island groups: from 59.9% to 64.5% on St. Thomas–St. John, and from 46.6% to 52.0% on St. Croix. But the underlying capacity trajectories differ. St. Croix's available room-nights had nearly returned to their 2016 level; St. Thomas–St. John's had not.
 
-The territory-wide 82% hotel-room figure is overwhelmingly an STT story. St. Croix's hotel capacity, measured in published available room-nights, had almost returned to its 2016 level by 2024. The territory-wide accommodation deficit reflects the still-unrebuilt capacity on St. Thomas and St. John.
+The largest remaining capacity gap is on St. Thomas and St. John. The figures also show why occupancy alone can be misleading: a higher rate can coexist with a substantially smaller accommodation base.
 
-Occupancy rose at both islands: STT from 59.9% in 2016 to 64.5% in 2024; STX from 46.6% to 52.0%. As before, higher occupancy on a smaller inventory does not mean more total room-nights sold.
-
-## Island accommodation scorecard
+<!-- ## Island accommodation scorecard
 
 | Measure | STT (2024) | STX (2024) |
 |---|---:|---:|
 | Available room-nights | 75% | 95% |
 | Occupied room-nights | 81% | 101% |
-| Published occupancy | 64.5% (+4.6 pp) | 52.0% (+5.4 pp) |
+| Published occupancy | 64.5% (+4.6 pp) | 52.0% (+5.4 pp) | -->
 
-*Source: USVIBER hotel PDF reports. 2025 occupied room-nights not available.*
+## A smaller hotel system, working harder
+
+Accommodation has not recovered in step with visitor arrivals. The remaining inventory is more heavily used, but the island-level figures show that this is not a uniform territorial recovery.
 
 ---
 
@@ -185,54 +178,60 @@ Section 3 of 5
 # Employment
 
 :::{.analytical-question}
-Which employment measures support a labor-market recovery claim, and which are too different to compare directly?
+Has the labor market recovered alongside visitor activity and accommodation utilization?
 :::
 
-:::{.section-intro}
-Four independent sources measure employment in the USVI tourism-adjacent labor market. They count different populations, use different reference periods, and are not interchangeable. FRED/BLS covers the broadest sector; QCEW covers UI-insured jobs; the Census Economic Census provides establishment-level snapshots. USVIBER surveys selected tourism-related jobs.
-:::
+## Different measures, same trend
+
+Employment is harder to measure than arrivals or rooms. FRED (Federal Reserve Economic Data), QCEW (Quarterly Census of Employment and Wages), the U.S. Census Bureau's Economic Census, and USVIBER each describe a different slice of the labor market. Their levels cannot be compared directly, but their trajectories can help establish whether the broader pattern is consistent.
 
 :::{#fig-analysis-employment-fred}
 ![](../figures/publication/fig06_fred_employment_light.png){.light-content fig-alt="Line chart of FRED L&H employment annual means"}
 
 ![](../figures/publication/fig06_fred_employment_dark.png){.dark-content fig-alt="Line chart of FRED L&H employment annual means"}
 
-FRED/BLS Leisure and Hospitality employment (NAICS 71+72), seasonally adjusted monthly series. Annual values shown here are arithmetic means of twelve monthly observations.
+FRED/BLS Leisure and Hospitality employment (NAICS 71+72). Annual values are means of monthly seasonally adjusted observations.
 :::
 
-The FRED series covers broad NAICS 71+72, not tourism employment alone. It fell from a 7.69 thousand annual mean in 2016 to 4.23 thousand in 2018, then to 4.89 thousand in 2020. The 2018 annual mean was lower than the 2020 annual mean; the FRED series documents the depth of these employment troughs but cannot attribute them to the independent causal effects of either shock. The series recovered to 6.79 thousand in 2023 and 6.98 thousand in 2024, then fell to 6.49 thousand in 2025 — 84% of the 2016 mean. That 2025 decline arrived alongside visitor arrivals near their 2016 level, illustrating that FRED L&H employment is not a direct function of arrival counts: it covers a sector broader than tourism-specific jobs, and visitor composition and length of stay affect how arrivals translate into employment demand.
+FRED's broad Leisure and Hospitality series fell from an annual mean of 7,690 jobs in 2016 to 4,230 in 2018. It recovered to 6,980 in 2024, then fell to 6,490 in 2025—84% of the 2016 level.
+
+The 2025 decline is notable alongside visitor arrivals near their 2016 level. But the two measures do not describe the same activity: FRED includes Arts, Entertainment, and Recreation as well as Accommodation and Food Services. Arrival counts also say little about length of stay or how visitors spend. The series therefore shows that broad sector employment did not keep pace with visitor arrivals; it does not explain why.
 
 :::{#fig-analysis-employment}
-![](../figures/publication/fig07_employment_comparison_light.png){.light-content fig-alt="Two-panel chart: QCEW continuous series and Census snapshot points"}
+![](../figures/publication/fig07_employment_comparison_light.png){.light-content fig-alt="Line chart of QCEW continuous series with Census snapshot points"}
 
-![](../figures/publication/fig07_employment_comparison_dark.png){.dark-content fig-alt="Two-panel chart: QCEW continuous series and Census snapshot points"}
+![](../figures/publication/fig07_employment_comparison_dark.png){.dark-content fig-alt="Line chart of QCEW continuous series with Census snapshot points"}
 
-Top: QCEW NAICS 72 (Accommodation and Food Services) annual average covered jobs, territory total. Bottom: Census Economic Census employment snapshots at four points (2007, 2012, 2017, 2022). The two panels use different populations, definitions, and reference periods and are not directly comparable.
+Line: QCEW annual average covered jobs in NAICS 72. Diamonds: Census Bureau Economic Census employment snapshots. Different populations and reference periods; not directly comparable.
 :::
 
-QCEW employment fell from 6,775 annual average jobs in 2016 to 3,619 in 2018 — the hurricane-era trough — before partially recovering. COVID pushed it down again to 4,324 in 2020. It reached 6,076 in 2025. QCEW data cover UI-insured jobs in Accommodation and Food Services specifically, not the broader NAICS 71+72 sector; they also include wage data. Its 2025 value (90% of 2016) is higher than FRED's 2025 figure (84% of 2016), consistent with the difference in industry coverage.
+QCEW provides a narrower view of Accommodation and Food Services. Annual average employment fell from 6,775 jobs in 2016 to 3,619 in 2018, then to 4,324 in 2020. By 2025 it had recovered to 6,076, or 90% of its 2016 level. Like FRED, it remained below baseline, though its coverage is limited to jobs reported under the unemployment insurance system.
 
-The Census Economic Census provides only four snapshots. It is most useful for the accommodation employment count specifically (NAICS 721): 3,876 in 2012 and 1,650 in 2022. That 57% decline — from payroll-filing accommodation businesses — is the starkest employment measure in the dataset, though it reflects both the economic disruption and the smaller post-hurricane accommodation inventory. The 2017 snapshot (3,385 accommodation jobs) is a mid-disruption observation taken after the September storms. Census employment cannot be treated as an annual series or directly compared with QCEW or FRED.
-
-What the four sources establish collectively: across all coverage definitions — from the broadest sector (FRED) to the most focused (Census accommodation) — employment in the tourism-adjacent labor market remained below its pre-hurricane level in 2025. The measures differ in scale but converge on direction.
+The Census snapshots broadly parallel the trends seen in QCEW data. This is a comparison of payroll-filing businesses at a specific point in time, March of that year, not an annual employment trend. It captures the contraction in the accommodation sector but cannot distinguish the effects of lost capacity, business closures, staffing changes, or other factors. 
 
 :::{#fig-analysis-employment-sources}
-![](../figures/publication/fig07a_employment_sources_light.png){.light-content fig-alt="Two-panel chart: FRED, USVIBER, and QCEW employment measures"}
+![](../figures/publication/fig07a_employment_sources_light.png){.light-content fig-alt="FRED, USVIBER, and QCEW employment measures"}
 
-![](../figures/publication/fig07a_employment_sources_dark.png){.dark-content fig-alt="Two-panel chart: FRED, USVIBER, and QCEW employment measures"}
+![](../figures/publication/fig07a_employment_sources_dark.png){.dark-content fig-alt="FRED, USVIBER, and QCEW employment measures"}
 
-Each series indexed to its own 2016 employment level. FRED/BLS: Leisure and Hospitality (NAICS 71+72), annual mean; USVIBER: selected tourism-related employment categories; QCEW: Accommodation and Food Services (NAICS 72), annual average covered jobs. Different employment definitions and populations; indices compare relative change, not equivalent job counts.
+Each series indexed to its own 2016 level. FRED: Leisure and Hospitality; USVIBER: selected tourism-related employment; QCEW: Accommodation and Food Services covered jobs. Definitions and coverage differ.
 :::
 
-## Employment scorecard
+Despite their different coverage, the employment measures point in the same broad direction: the labor market had not returned to its 2016 scale. FRED stood at 84% and QCEW at 90% in 2025; the latest USVIBER tourism-employment observation, from 2022, was 81% of its 2016 level.
+
+## Employment has not kept pace
+
+Employment has recovered less fully than visitor arrivals. The consistency across sources strengthens that finding, even though their different definitions prevent treating them as interchangeable counts. It also leaves an important question unanswered: how much of the gap reflects fewer businesses and jobs, and how much reflects changes in staffing and labor demand?
+
+<!-- ## Employment scorecard
 
 | Measure | Benchmark | Latest | Value | Interpretation |
 |---|---:|---:|---:|---|
-| FRED L&H employment | 2016 annual mean | 2025 | 84% | Broad sector below 2016 |
-| FRED L&H employment | 2016 annual mean | 2024 | 91% | Partial recovery, then 2025 decline |
-| QCEW NAICS 72 jobs | 2016 | 2025 | 90% | UI-covered annual average jobs |
-| USVIBER tourism employment | 2016 | 2022 | 81% | Selected tourism-related jobs below 2016 |
-| Census accommodation employment | 2012 | 2022 | 43% | March snapshot; different source and industry coverage; early in recovery |
+| FRED L&H employment | 2016 annual mean | 2025 | 84% | Broad sector below baseline |
+| FRED L&H employment | 2016 annual mean | 2024 | 91% | Recovery followed by decline |
+| QCEW NAICS 72 jobs | 2016 | 2025 | 90% | Covered jobs below baseline |
+| USVIBER tourism employment | 2016 | 2022 | 81% | Selected tourism-related jobs below baseline |
+| Census accommodation employment | 2012 | 2022 | 43% | Substantial contraction, but early in recovery | -->
 
 ---
 
@@ -244,56 +243,50 @@ Section 4 of 5
 # Economic output
 
 :::{.analytical-question}
-What can BEA GDP and industry value-added data establish about tourism activity, and what falls outside their scope?
+Did the visitor-relevant industry recover alongside the wider territorial economy?
 :::
 
-:::{.section-intro}
-BEA provides two distinct measures. Real GDP covers the entire territorial economy and all industries — it is not a tourism measure. Real Accommodation and Food Services value added covers a broad industry that includes resident-serving activity. Neither series isolates tourism output or attributes economic change to any specific cause.
-:::
+## Industry output and the wider economy
+
+BEA data offer two different perspectives. Real GDP measures the entire territorial economy. Real Accommodation and Food Services value added pertains to the visitor-relevant industry, but includes resident-serving activity and excludes tourism-related production elsewhere. Neither is a measure of tourism GDP.
 
 :::{#fig-analysis-gdp}
 ![](../figures/publication/fig08_gdp_af_light.png){.light-content fig-alt="Line chart of real GDP and real A&F value added indexed to 2016=100"}
 
 ![](../figures/publication/fig08_gdp_af_dark.png){.dark-content fig-alt="Line chart of real GDP and real A&F value added indexed to 2016=100"}
 
-Real GDP (solid) and real Accommodation and Food Services value added (dashed), each indexed to 2016 = 100. Latest GDP observation: 2022. Latest A&F observation: 2021. BEA real series use chained dollars.
+Real territorial GDP (solid) and real Accommodation and Food Services value added (dashed), independently indexed to 2016 = 100. GDP through 2022; industry value added through 2021.
 :::
 
-Real GDP rose from 100 in 2016 to 105 in 2022 — a modest gain. Accommodation and Food Services real value added reached 87 in 2021, the last available industry observation — still below 2016.
+Real GDP reached 105% of its 2016 level in 2022. Real A&F value added stood at 87% in 2021, the latest available industry observation. The wider economy had moved above its baseline while this visitor-relevant industry remained below it.
 
-Both measures are included precisely because they measure different things. Real GDP covers the entire territorial economy; it reflects activity in government, construction, healthcare, and all other industries, not just visitor-serving ones. Real A&F value added is specific to accommodation and food service businesses — resident-serving as well as visitor-serving — but it is the closest available approximation of economic activity in the tourism-relevant sector. Their divergence is itself informative: real GDP exceeded its 2016 level while real A&F value added remained below it. This gap could reflect growth in non-tourism sectors, federal disaster-recovery spending flowing through industries outside accommodation and food services, changes in the composition of economic activity, or some combination. The BEA series alone cannot decompose these contributions.
+That divergence matters, but it does not identify its cause. GDP includes government, construction, healthcare, and other industries. Federal disaster-recovery activity may have supported production outside A&F, but these series do not isolate the contribution of recovery spending. Nor does A&F capture all tourism-related activity: transportation, retail, and recreation are recorded elsewhere.
 
-The 2016 benchmark requires context. BEA real GDP was 5,565 in 2008 and fell steadily to 3,748 by 2015 — a 33% contraction. The Hess Oil Virgin Islands Corporation (Hovensa) refinery, which had operated as the territory's largest private employer and a major GDP source, closed in February 2012. The sharp GDP decline from 2011 to 2015 coincided with this closure, though the BEA series cannot attribute causation or quantify the effect. What it establishes is that the 2016 baseline was already a substantially diminished level compared to the decade before. A 2022 index of 105 represents a 5% gain above an already-depressed starting point.
+The baseline itself needs perspective. Real GDP fell from 5,565 in 2008 to 3,748 in 2015, a decline of roughly 33%. The closure of the Hovensa refinery in 2012 coincided with this contraction, but the GDP series alone cannot quantify the closure's contribution. 
+
+GDP in 2022 was above 2016, but 2016 was already a depressed starting point. The territory had not returned to its earlier economic scale.
 
 ::: {#fig-analysis-af-share}
 ![](../figures/publication/fig09_af_share_light.png){.light-content fig-alt="Line chart of A&F share of nominal GDP"}
 
 ![](../figures/publication/fig09_af_share_dark.png){.dark-content fig-alt="Line chart of A&F share of nominal GDP"}
 
-Accommodation and Food Services nominal value added divided by nominal GDP. The numerator and denominator are not fully equivalent concepts, so this is an approximate industry share, not a tourism GDP estimate.
+Nominal A&F value added divided by nominal GDP. Approximate industry share, not a measure of tourism's total contribution.
 :::
 
-The A&F share of nominal GDP fell from 12.7% in 2016 to 11.0% in 2021, with a 6.0% low in 2020.
+A&F's share of nominal GDP fell from 12.7% in 2016 to 11.0% in 2021, reaching a low of 6.0% in 2020. This decline reinforces the evidence that A&F activity weakened relative to the wider economy. It does not, by itself, show whether the change resulted from contraction in A&F, growth elsewhere, or both.
 
-## Economic-output scorecard
+## The wider economy followed a different path
+
+The wider economy had moved above its 2016 level by 2022, while A&F value added remained below its baseline in 2021. This is an uneven recovery, but the two measures capture different things: GDP includes the entire economy, while A&F is only one part of the visitor economy.
+
+<!-- ## Economic-output scorecard
 
 | Measure | Benchmark | Latest | Value | Interpretation |
 |---|---:|---:|---:|---|
 | Real GDP | 2016 | 2022 | 105% | Above 2016; whole economy |
 | Real A&F value added | 2016 | 2021 | 87% | Industry output below 2016 |
-| A&F share of nominal GDP | 2016 | 2021 | 11.0% vs. 12.7% | Approx. share down 1.7 pp |
-
-## 2021 snapshot
-
-By 2021, air arrivals had returned to their 2016 level, but cruise passengers remained at just 13%. Hotel inventory stood at 62% of its baseline, while broad Leisure & Hospitality employment was at 76% and real Accommodation & Food Services value added at 87%. The visitor economy was not recovering as a single unit: different parts of it were moving at very different speeds.
-
-:::{#fig-analysis-2021-snapshot}
-![](../figures/publication/fig09a_2021_recovery_snapshot_light.png){.light-content fig-alt="Multi-line chart showing 2021 common-year recovery snapshot"}
-
-![](../figures/publication/fig09a_2021_recovery_snapshot_dark.png){.dark-content fig-alt="Multi-line chart showing 2021 common-year recovery snapshot"}
-
-Each indicator is independently indexed to its 2016 level (2016 = 100%). Measures differ in definition, coverage, and source population; their relative positions should not be interpreted as directly comparable quantities. 2021 reflects an ongoing pandemic-era recovery, not the eventual outcome.
-:::
+| A&F share of nominal GDP | 2016 | 2021 | 11.0% vs. 12.7% | Down 1.7 pp | -->
 
 ---
 
@@ -305,63 +298,70 @@ Section 5 of 5
 # Cross-indicator recovery
 
 :::{.analytical-question}
-Where do the principal indicators converge, where do they diverge, and what does the aggregate pattern establish about the USVI tourism economy?
+What emerges when visitor activity, capacity, employment, and output are considered together?
 :::
 
-:::{.section-intro}
-The preceding sections established evidence for each dimension independently. This section brings six selected indicators together on a common index scale — not to combine them into a composite score, but to show their trajectories alongside one another. No single recovery number exists; the aggregate pattern of convergence and divergence is the finding.
+The preceding sections examined each dimension separately. Here, selected indicators are indexed to 2016 = 100 to compare their relative trajectories. The index does not make the underlying measures equivalent.
+
+A common-year comparison and a latest-observation comparison answer different questions. The 2021 snapshot, the latest common year available for the industry-output comparison, shows how the indicators stood at the same point during the pandemic-era recovery. The latest-observation trajectory chart shows each indicator through its latest available year, which varies by source.
+
+## The 2021 snapshot
+
+By 2021, air arrivals had returned to their 2016 level, while cruise passengers stood at just 13%. Hotel inventory was at 62%; broad Leisure and Hospitality employment was at 76%; and real A&F value added was at 87%. The wider economy's real GDP was also above its 2016 level.
+
+:::{#fig-analysis-2021-snapshot}
+![](../figures/publication/fig09a_2021_recovery_snapshot_light.png){.light-content fig-alt="Multi-line chart showing 2021 common-year recovery snapshot"}
+
+![](../figures/publication/fig09a_2021_recovery_snapshot_dark.png){.dark-content fig-alt="Multi-line chart showing 2021 common-year recovery snapshot"}
+
+Each indicator independently indexed to 2016 = 100. Definitions, coverage, and source populations differ. The snapshot represents an ongoing recovery, not its eventual outcome.
 :::
 
-**Two distinct comparisons.** Figure 11 above showed each indicator at a common point in time — 2021, during an ongoing recovery. That comparison answers: how did different dimensions of the economy compare at the same moment? Figure 12 here shows each indicator at its latest available observation, which differs by series. That answers: where does each dimension stand now? Both comparisons are useful; neither substitutes for the other.
+The contrast is striking: air arrivals had recovered while cruise activity remained severely depressed, and the accommodation and employment measures lagged. This is not a direct comparison of equivalent quantities. It is evidence that different parts of the tourism economy were recovering at different speeds.
 
-**Selection of the six series.** The chart does not include every available measure. The six were chosen to represent distinct dimensions without redundancy:
+## Latest available observations
 
-- Air visitors and cruise passengers: two distinct arrival channels, separately indexed because their recovery patterns diverge substantially.
-- Hotel rooms: the most directly relevant capacity measure, with continuous annual coverage.
-- FRED L&H employment: the longest continuous employment signal, covering the broadest tourism-adjacent labor market.
-- BEA real A&F value added: the most direct measure of economic output in a visitor-relevant industry with continuous annual coverage.
-- NPS VIIS recreation visits: a supplementary signal of outdoor recreation demand from a distinct visitor population.
-
-**What is excluded from the chart and why.** Published total visitors overlaps conceptually with the two arrival series; including all three would give visitor activity three series against one each for other dimensions. Visitor expenditure uses a mainland CPI-U proxy rather than a USVI-specific deflator, making its real estimate less reliable than the BEA value-added series. Occupancy rates cannot be meaningfully indexed on the same scale as quantities. QCEW employment adds a more restricted employment view, but overlaps with FRED's labor-market role; the indexed sources comparison (Figure 9) already serves this purpose. Territorial GDP covers the whole economy and would imply it measures something it does not. Island-level measures belong in a geographic sub-comparison rather than the aggregate.
-
-The final scorecard below the chart provides the broader reference — including total visitors, GDP, and occupancy — for readers who want the full picture alongside the six-series comparison.
+The broader comparison brings together seven series representing four dimensions: air and cruise arrivals, nominal and real visitor expenditure, hotel rooms, broad Leisure and Hospitality employment, and real A&F value added. Each is indexed to its own 2016 level. The two expenditure series show the effect of adjusting nominal spending for inflation; they are not independent measures.
 
 ::: {#fig-analysis-recovery}
 ![](../figures/publication/fig10_recovery_light.png){.light-content fig-alt="Multi-line chart showing six indicators indexed to 2016=100"}
 
 ![](../figures/publication/fig10_recovery_dark.png){.dark-content fig-alt="Multi-line chart showing six indicators indexed to 2016=100"}
 
-Six indicators indexed independently to 2016 = 100. Latest observation years differ: air visitors and cruise through 2024; hotel rooms through 2024; L&H employment through 2025; A&F real value added through 2021; NPS recreation visits through 2025. Occupancy is not indexed because a rate is not interpretable on this scale. Sources: USVIBER, FRED/BLS, BEA, NPS IRMA.
+Each series indexed independently to 2016 = 100. Latest years differ: arrivals, spending, and hotel rooms through 2024; FRED employment through 2025; A&F value added through 2021. Real spending (approx.) uses mainland CPI-U, not a USVI-specific price measure.
 :::
 
-Across the chart, the lines separate around both shocks. After 2017, accommodation and employment fell further and recovered more slowly than visitor arrivals. After 2020, visitor modes recovered fastest. By their latest observation years, air visitors exceeded 2016 while cruise arrivals remained below it. Hotel rooms, broad employment, and real A&F value added remained below 2016. NPS recreation visits exceeded 2016 — but on a different counting methodology after 2022. Visitor recovery outpaced economic-infrastructure recovery.
+The trajectories separate after both shocks. Air arrivals recovered more fully than cruise traffic, while visitor expenditure, accommodation capacity, employment, and industry output remained below their 2016 levels. The difference between nominal and real expenditure is particularly revealing: spending in current dollars was near its former level, but the inflation-adjusted estimate was not. Real A&F value added also remained below baseline, although its latest observation is three to four years older than several other series.
 
-## Final synthesis scorecard
+The latest observations should not be mistaken for a simultaneous snapshot. In particular, the 2021 A&F value-added figure cannot establish where the industry stood in 2024 or 2025. The comparison is useful for showing the direction and scale of each series relative to its own baseline, not for ranking the current health of different sectors.
 
-The scorecard below consolidates the principal findings across all five dimensions examined in the report. It is broader than the six-series chart: it adds total visitors (which overlaps conceptually with the chart's two arrival series but provides the aggregate), territorial GDP (the whole-economy context), and occupancy (a rate that complements inventory and room-night data). These additional measures belong in the reference but not in the trajectory chart, where their inclusion would misrepresent what is being compared.
+The central pattern is clear: visitor demand recovered more fully than the accommodation, labor, and industry-output measures associated with it.
 
-| Measure | Benchmark | Latest year | Value | Interpretation |
-|---|---:|---:|---:|---|
-| Air visitors | 2016 | 2024 | 109% | Above 2016 |
-| Cruise passengers | 2016 | 2024 | 90% | Below 2016; pre-hurricane trend was declining |
-| Total visitors | 2016 | 2024 | 97% | Near baseline; air/cruise divergence concealed |
-| USVIBER hotel rooms | 2016 | 2024 | 82% | Smaller inventory; shortfall concentrated in STT |
-| Annual indicator occupancy | 2016 rate | 2024 | 66.3%; +9.6 pp | Higher utilization of smaller stock |
-| FRED L&H employment | 2016 annual mean | 2025 | 84% | Broad sector below 2016; not tourism jobs alone |
-| Real A&F value added | 2016 | 2021 | 87% | Visitor-relevant industry output below 2016 |
-| Real GDP | 2016 | 2022 | 105% | Whole economy; on a depressed 2016 baseline |
-| VIIS recreation visits | 2016 | 2025 | 115% | Above 2016; estimated visits, different methodology after 2022 |
+## Recovery scorecard
+
+| Measure | Latest year | Value | Interpretation |
+|---|---:|---:|---|
+| Air visitors | 2024 | 109% | Above baseline |
+| Cruise passengers | 2024 | 90% | 	Below baseline; declining before 2017 |
+| Total visitors | 2024 | 97% | 	Near baseline; conceals different arrival trajectories |
+| Visitor expenditure, nominal | 2024 | 98% | Near baseline |
+| Visitor expenditure, real (approx.) | 2024 | 75% | Below baseline |
+| USVIBER hotel rooms | 2024 | 82% | Smaller inventory; shortfall concentrated in STT |
+| Annual indicator occupancy | 2024 | 66.3%; +9.6 pp | Higher utilization of smaller inventory |
+| FRED L&H employment | 2025 | 84% | Broad sector below baseline |
+| QCEW NAICS 72 employment | 2025 | 90% | UI-covered jobs below baseline |
+| Real A&F value added | 2021 | 87% | Industry output below baseline |
+| Real GDP | 2022 | 105% | Whole economy; depressed baseline |
+| NPS park visits (VIIS) | 2025 | 115% | Above baseline |
 
 :::{.closing-synthesis}
-The evidence across five dimensions points consistently, though not toward a single verdict.
+The evidence does not support a simple verdict on whether the USVI tourism economy has recovered. It supports a more revealing conclusion: **visitor demand has recovered more fully than the capacity and economic activity supporting it.**
 
-**Visitor demand** recovered close to its former scale. By 2024, air arrivals had exceeded their 2016 level and published total arrivals were 97% of it. These are the indicators that say "tourism is back." They are also the fastest-moving dimension of the tourism economy.
+Air arrivals have surpassed their 2016 level, and total visitor arrivals are close. But the hotel inventory is smaller, particularly on St. Thomas and St. John. Employment remains below its 2016 level. The accommodation and food services industry had not regained its earlier output in the latest available data, even as the wider economy moved above the baseline.
 
-**Accommodation capacity** had not fully recovered. The hotel-room inventory was 82% of 2016, with the shortfall overwhelmingly concentrated on St. Thomas and St. John. Available room-nights on those two islands were at 75% of their 2016 level. Occupancy rose, but on a smaller base — the remaining hotels were more fully used, not evidence that the system rebuilt.
+Arrivals are only the beginning of the story. They don't tell us how long visitors stay, how much they spend, how many local businesses benefit, or how much of that spending becomes local income. Nor do they tell us whether the jobs that remain offer the same opportunities as before.
 
-**Employment** showed partial recovery. FRED broad L&H employment was 84% of its 2016 annual mean in 2025; QCEW Accommodation and Food Services employment was 90%. Neither series counts tourism jobs specifically, and neither can establish whether individual workers recovered financially. What they establish collectively is that the hospitality labor market had not returned to its pre-hurricane scale in 2025, even as visitor arrivals neared their 2016 level.
+The data establish that these parts of the economy have not recovered at the same rate. They cannot tell us whether the gaps will persist, or precisely why they remain.
 
-**Economic output** at the industry level remained below baseline. Real A&F value added was 87% of 2016 in 2021. Real territorial GDP was 105% of 2016 in 2022 — above baseline, but on a baseline already 33% below the 2008 peak, and reflecting the entire territorial economy rather than its tourism-serving segment.
-
-**The central question** asked whether the tourism economy returned to its former scale. The clearest answer the evidence supports is: not uniformly. Visitor flows — the demand side — recovered more fully than accommodation capacity, employment, and industry-level output. That is a finding about the gap between visitor counts and the economic infrastructure behind them, not a claim about whether the gap is permanent. What the data cannot establish is what causes the demand-supply divergence to persist, whether more recent observations will close it, or what the trajectory implies for the USVI beyond the period studied.
+**The visitors have largely returned. The economic infrastructure behind them has not fully followed.**
 :::

@@ -58,6 +58,8 @@ nps16 = nps[nps.year == 2016].iloc[0]
 air_pct   = round(v24.air_visitors / v16.air_visitors * 100)
 cruise_pct = round(v24.cruise_passengers / v16.cruise_passengers * 100)
 total_pct  = round(v24.total_visitors / v16.total_visitors * 100)
+exp_pct    = round(v24.expenditures_total / v16.expenditures_total * 100)
+exp_real_pct = round(v24.expenditures_total_real / v16.expenditures_total_real * 100)
 rooms_pct  = round(v24.hotel_rooms / v16.hotel_rooms * 100)
 emp_pct25  = round(e25.emp_sa_avg / e16.emp_sa_avg * 100)
 af_pct     = round(af21.af_real / af16.af_real * 100)
@@ -116,7 +118,9 @@ items = [
     ("Air arrivals",          f"{air_pct}%",    "2024 vs. 2016 · USVIBER",                "above-baseline", min(air_pct / 125 * 100, 100)),
     ("Cruise passengers",     f"{cruise_pct}%", "2024 vs. 2016 · USVIBER",                "below-baseline", min(cruise_pct / 125 * 100, 100)),
     ("Total arrivals",        f"{total_pct}%",  "2024 vs. 2016 · USVIBER",                "near-baseline",  min(total_pct / 125 * 100, 100)),
-    ("NPS recreation visits", f"{nps_pct}%",    "2025 vs. 2016 · VIIS estimated visits",  "above-baseline", min(nps_pct / 125 * 100, 100)),
+    ("Visitor expenditures", f"{exp_pct}%", "2024 vs. 2016 · USVIBER", "near-baseline", min(exp_pct / 125 * 100, 100)),
+    ("Real visitor expenditures", f"{exp_real_pct}%", "2024 vs. 2016 · USVIBER", "below-baseline", min(exp_real_pct / 125 * 100, 100)),
+    ("National Park visits", f"{nps_pct}%",    "2025 vs. 2016 · VIIS estimated visits",  "above-baseline", min(nps_pct / 125 * 100, 100)),
     ("Hotel inventory",       f"{rooms_pct}%",  "2024 vs. 2016 · USVIBER survey",          "below-baseline", min(rooms_pct / 125 * 100, 100)),
     ("L&H employment",        f"{emp_pct25}%",  "2025 vs. 2016 annual mean · FRED/BLS",   "below-baseline", min(emp_pct25 / 125 * 100, 100)),
     ("Real territorial GDP",  f"{gdp_pct}%",    "2022 vs. 2016 · BEA (whole economy)",   "above-baseline", min(gdp_pct / 125 * 100, 100)),

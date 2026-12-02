@@ -328,7 +328,7 @@ The broader comparison brings together seven series representing four dimensions
 
 ![](../figures/publication/fig10_recovery_dark.png){.dark-content fig-alt="Multi-line chart showing six indicators indexed to 2016=100"}
 
-Each series indexed independently to 2016 = 100. Latest years differ: arrivals, spending, and hotel rooms through 2024; FRED employment through 2025; A&F value added through 2021. Real spending (approx.) uses mainland CPI-U, not a USVI-specific price measure.
+Each series indexed independently to 2016 = 100. Latest years differ: arrivals, spending, and hotel rooms through 2024; FRED employment through 2025; A&F value added through 2021. Real spending uses mainland CPI-U, not a USVI-specific price measure.
 :::
 
 The trajectories separate after both shocks. Air arrivals recovered more fully than cruise traffic, while visitor expenditure, accommodation capacity, employment, and industry output remained below their 2016 levels. The difference between nominal and real expenditure is particularly revealing: spending in current dollars was near its former level, but the inflation-adjusted estimate was not. Real A&F value added also remained below baseline, although its latest observation is three to four years older than several other series.
@@ -345,7 +345,7 @@ The central pattern is clear: visitor demand recovered more fully than the accom
 | Cruise passengers | 2024 | 90% | 	Below baseline; declining before 2017 |
 | Total visitors | 2024 | 97% | 	Near baseline; conceals different arrival trajectories |
 | Visitor expenditure, nominal | 2024 | 98% | Near baseline |
-| Visitor expenditure, real (approx.) | 2024 | 75% | Below baseline |
+| Visitor expenditure, real | 2024 | 75% | Below baseline |
 | USVIBER hotel rooms | 2024 | 82% | Smaller inventory; shortfall concentrated in STT |
 | Annual indicator occupancy | 2024 | 66.3%; +9.6 pp | Higher utilization of smaller inventory |
 | FRED L&H employment | 2025 | 84% | Broad sector below baseline |

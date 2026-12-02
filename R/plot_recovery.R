@@ -448,7 +448,7 @@ plot_2021_recovery_snapshot <- function(mode = "light") {
     data.frame(
       year = visitors$year,
       value = visitors$expenditures_total_real,
-      series = "Visitor spending, real (approx.)",
+      series = "Visitor spending, real",
       group = "Visitor expenditure"
     ) |> mutate(index = index_series(year, value)),
 
@@ -494,7 +494,7 @@ plot_recovery <- function(mode = "light") {
     "Air visitors"          = pal$air_visitors,
     "Cruise passengers"     = pal$cruise,
     "Visitor spending, nominal" = pal$nps_viis,
-    "Visitor spending, real (approx.)" = pal$total,
+    "Visitor spending, real" = pal$total,
     "Hotel rooms"            = pal$rooms,
     "L&H employment"         = pal$employment,
     "A&F value added"        = pal$value_added
@@ -537,7 +537,7 @@ plot_recovery <- function(mode = "light") {
         "Air visitors" = 16,
         "Cruise passengers" = 16,
         "Visitor spending, nominal" = 16,
-        "Visitor spending, real (approx.)" = 16,
+        "Visitor spending, real" = 16,
         "Hotel rooms" = 18,
         "L&H employment" = 15,
         "A&F value added" = 0
@@ -586,7 +586,7 @@ plot_recovery <- function(mode = "light") {
           "Air visitors",
           "Cruise passengers",
           "Visitor spending, nominal",
-          "Visitor spending, real (approx.)",
+          "Visitor spending, real",
           "Hotel rooms",
           "L&H employment",
           "A&F value added"
@@ -601,7 +601,7 @@ plot_recovery <- function(mode = "light") {
         "Air visitors" = pal$air_visitors,
         "Cruise passengers" = pal$cruise,
         "Visitor spending, nominal" = pal$nps_viis,
-        "Visitor spending, real (approx.)" = pal$total,
+        "Visitor spending, real" = pal$total,
         "Hotel rooms" = pal$rooms,
         "L&H employment" = pal$employment,
         "A&F value added" = pal$value_added

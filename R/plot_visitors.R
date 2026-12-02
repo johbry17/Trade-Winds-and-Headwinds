@@ -196,6 +196,8 @@ plot_arrivals_comparison <- function(mode = "light") {
       show.legend = FALSE
     ) +
     scale_x_continuous(
+      # start x-axis with year 2000
+      limits = c(2000, NA),
       breaks = seq(2000, 2024, 4),
       expand = expansion(mult = c(0.01, 0.24))
     ) +
@@ -277,7 +279,7 @@ plot_expenditure <- function(mode = "light") {
     ) +
     labs(
       x       = NULL,
-      y       = "Expenditure (millions USD, nominal)",
+      y       = "Expenditure (millions USD)",
       title   = "Total Visitor Expenditure: Nominal and Approximate 2016 Dollars",
       caption = source_note(
         "Source: USVIBER; mainland CPI-U used as an inflation proxy. Real values are approximate."

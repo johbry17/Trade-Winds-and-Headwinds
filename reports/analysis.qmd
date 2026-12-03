@@ -365,3 +365,7 @@ The data establish that these parts of the economy have not recovered at the sam
 
 **The visitors have largely returned. The economic infrastructure behind them has not fully followed.**
 :::
+
+_For additional detail, see the [Data](data-dictionary.qmd) and [Methods](methodology.qmd) pages._
+
+![Trunk Bay, Virgin Islands National Park, St. John, USVI](images/trunk_bay_panorama.jpg){align="center" alt="Trunk Bay, Virgin Islands National Park"}

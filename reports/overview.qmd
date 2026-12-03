@@ -100,17 +100,22 @@ Photo: Sunil Pereira, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/
 :::
 :::::
 
+Hurricanes Irma and Maria devastated the U.S. Virgin Islands in 2017. Then came COVID. Nearly a decade later, how has the U.S. Virgin Islands tourism economy recovered?
+
 ## The visitors came back. Did the economy?
 
-Hurricanes Irma and Maria struck the U.S. Virgin Islands in September 2017, two weeks apart. The storms didn't just suppress travel — they dismantled the physical machinery of a tourism economy: hotels closed, infrastructure failed, and the natural environment was damaged. Rebuilding takes years and doesn't happen on the same timeline as recovering demand.
+The U.S. Virgin Islands runs on visitors. They fill the hotels, board the boats, rent the cars, eat at the restaurants, and spend money in shops. Tourism isn't the whole economy, but it reaches into nearly every corner of it. One estimate put the total contribution of travel and tourism at nearly 32% of territorial GDP in 2016, including indirect and induced activity^[World Travel and Tourism Council, _Travel & Tourism Economic Impact 2017: U.S. Virgin Islands_, quoted in [U.S. Department of the Interior, _Climate Change Adapatation Planning Assessment and Implementation
+_](https://www.doi.gov/sites/default/files/1.-usvi-climate-vulnerability-and-risk-assessment-report-final.pdf)]. Estimates vary with what gets counted, but the basic point is hard to dispute: when tourism falters, the effects travel well beyond the hotel lobby. 
 
-COVID-19 arrived in March 2020, three years later. By then the USVI had made significant progress but had not fully rebuilt. The pandemic added a demand collapse to a system still recovering from a physical one.
+The territory had already been through a difficult decade. The 2008 financial crisis disrupted travel and tourism across the Caribbean. Then, in 2012, the Hovensa refinery on St. Croix closed, taking a major employer, source of tax revenue, and pillar of the island's economy with it^[Bureau of Economic Analysis, [_Economic Activity in Virgin Islands Decreases in 2012 and 2011_](https://www.bea.gov/news/blog/2013-08-12/economic-activity-virgin-islands-decreases-2012-and-2011)]. Real territorial GDP fell sharply in the years that followed. By 2017, the government was also struggling with structural budget deficits and limited access to credit. The hurricanes did not strike a healthy economy. They struck one still trying to find its footing.  ^[Congressional Research Service, [_Economic and Fiscal Conditions in the U.S. Virgin Islands_](https://www.everycrsreport.com/reports/R45235.html)]
 
-By 2024, the visitors had largely returned. The question is what they came back to.
+![Image: NOAA/NASA Suomi NPP, September 20, 2017.](images/maria.webp){width=50%, align="center" alt="Hurricane Maria over St. Croix"}
 
-## Recovery at a glance
+Then came September 2017. Irma and Maria tore through the territory in the space of two weeks. Hotels closed. Homes, roads, power lines, and other infrastructure were damaged. The places visitors came to see—and the businesses and workers that served them—needed years to recover.
 
-Eight different clocks, none synchronized. The indicators below measure different things, come from different sources, and have different latest observation years. Some are above 2016, some below. The gap between the ones that recovered and the ones that didn't is the story.
+![Image: Before and after Hurricane Irma over the Virgin Islands. Green islands before, brown and damaged islands after. Source: NASA Earth Observatory images by Joshua Stevens, using Landsat data from the U.S. Geological Survey.](images/satellite_pre_post_irma.jpg){width=50%, align="center" alt="Before and after Hurricane Irma over the Virgin Islands. Green islands before, brown and damaged islands after."}
+
+Three years later, COVID brought travel to a halt. Cruise ships stopped coming. Air arrivals collapsed. Businesses that had spent years rebuilding faced another extraordinary shock.
 
 ```{python}
 #| echo: false
@@ -118,9 +123,36 @@ items = [
     ("Air arrivals",          f"{air_pct}%",    "2024 vs. 2016 · USVIBER",                "above-baseline", min(air_pct / 125 * 100, 100)),
     ("Cruise passengers",     f"{cruise_pct}%", "2024 vs. 2016 · USVIBER",                "below-baseline", min(cruise_pct / 125 * 100, 100)),
     ("Total arrivals",        f"{total_pct}%",  "2024 vs. 2016 · USVIBER",                "near-baseline",  min(total_pct / 125 * 100, 100)),
-    ("Visitor expenditures", f"{exp_pct}%", "2024 vs. 2016 · USVIBER", "near-baseline", min(exp_pct / 125 * 100, 100)),
-    ("Real visitor expenditures", f"{exp_real_pct}%", "2024 vs. 2016 · USVIBER", "below-baseline", min(exp_real_pct / 125 * 100, 100)),
-    ("National Park visits", f"{nps_pct}%",    "2025 vs. 2016 · VIIS estimated visits",  "above-baseline", min(nps_pct / 125 * 100, 100)),
+    # ("Visitor expenditures", f"{exp_pct}%", "2024 vs. 2016 · USVIBER", "near-baseline", min(exp_pct / 125 * 100, 100)),
+    # ("Real visitor expenditures", f"{exp_real_pct}%", "2024 vs. 2016 · USVIBER", "below-baseline", min(exp_real_pct / 125 * 100, 100)),
+    # ("National Park visits", f"{nps_pct}%",    "2025 vs. 2016 · VIIS estimated visits",  "above-baseline", min(nps_pct / 125 * 100, 100)),
+]
+
+from IPython.display import display, HTML
+
+html = ['<div class="scorecard-grid">']
+
+for label, value, context, cls, bar_w in items:
+    html.append(f'''
+      <div class="scorecard-item {cls}">
+        <div class="sc-label">{label}</div>
+        <div class="sc-value">{value}</div>
+        <div class="sc-context">{context}</div>
+        <div class="sc-bar-track">
+          <div class="sc-bar-fill" style="width:{bar_w}%"></div>
+        </div>
+    </div>''')
+
+html.append('</div>')
+
+display(HTML('\n'.join(html)))
+```
+
+By 2024, visitor numbers were largely back. Air arrivals had surpassed their 2016 level. But the economy that welcomed those visitors was not the same one they had left behind. There were fewer hotel rooms. Hospitality employment remained below its earlier level. And the latest available figures for accommodation and food services showed an industry still short of its pre-hurricane output.
+
+```{python}
+#| echo: false
+items = [
     ("Hotel inventory",       f"{rooms_pct}%",  "2024 vs. 2016 · USVIBER survey",          "below-baseline", min(rooms_pct / 125 * 100, 100)),
     ("L&H employment",        f"{emp_pct25}%",  "2025 vs. 2016 annual mean · FRED/BLS",   "below-baseline", min(emp_pct25 / 125 * 100, 100)),
     ("Real territorial GDP",  f"{gdp_pct}%",    "2022 vs. 2016 · BEA (whole economy)",   "above-baseline", min(gdp_pct / 125 * 100, 100)),
@@ -147,68 +179,100 @@ html.append('</div>')
 display(HTML('\n'.join(html)))
 ```
 
----
+The question, then, isn't simply whether tourism came back. It's what came back with it.
 
-## What the arrival numbers say — and what they conceal
+## Nearly as many visitors. Not the same spending power.
 
-By 2024, air visitors had reached 109% of their 2016 level. Cruise passengers were at 90%. The published total — 2.507 million arrivals — was 97% of 2016. Those are the numbers that say tourism is back.
-
-The two shocks interrupted arrivals in different ways. After the 2017 hurricanes — which struck in September, after most of that season's visitors had already come — the full disruption showed in 2018. After COVID, air visitors fell to 54% of their 2019 level in 2020 and cruise to 31%, before both rebounded. The hurricanes caused physical destruction; COVID suppressed demand without comparable physical damage. The two recovery timelines reflect both kinds of disruption.
+The contrast is clearest when arrivals are separated by how people get here. In 2024, the territory recorded 2.507 million total visitors, 97% of its 2016 figure. But air arrivals had reached 109% of baseline, while cruise passengers stood at 90%. The headline total conceals two different recoveries—and a cruise industry that had already been losing ground before the hurricanes.
 
 ::: {#fig-arrivals}
-![](../figures/publication/figOV_arrivals_light.png){.light-content fig-alt="Line chart showing air visitor and cruise passenger arrivals from 2000 to 2024 with shock markers at 2017 and 2020"}
+![](../figures/publication/figOV_arrivals_light.png){.light-content fig-alt="Line chart showing air visitor arrivals, cruise passenger arrivals, and published total visitors in the USVI from 2000 to 2024, with markers for the 2017 hurricanes and 2020 pandemic"}
 
-![](../figures/publication/figOV_arrivals_dark.png){.dark-content fig-alt="Line chart showing air visitor and cruise passenger arrivals from 2000 to 2024 with shock markers at 2017 and 2020"}
+![](../figures/publication/figOV_arrivals_dark.png){.dark-content fig-alt="Line chart showing air visitor arrivals, cruise passenger arrivals, and published total visitors in the USVI from 2000 to 2024, with markers for the 2017 hurricanes and 2020 pandemic"}
 
-Published total visitors is a USVIBER aggregate. Air visitors and cruise passengers are separate arrival counts and should not be assumed to sum to the total.
+Published USVIBER measures of air arrivals, cruise passengers, and total visitors. The separate arrival counts should not be assumed to sum to the published total.
 :::
 
-What the arrival numbers don't tell you is what visitors came back to. USVIBER's hotel survey counted 3,127 rooms in the territory in 2024, 82% of the 3,819 in 2016. That shortfall is not evenly distributed: on St. Thomas and St. John, available room-nights were at 75% of their 2016 level. On St. Croix, 95%. The accommodation gap is concentrated on the two northern islands that absorbed the greatest physical damage. Some hotels closed. Some haven't reopened.
+The distinction matters. Air visitors and cruise passengers do not necessarily spend the same way, stay for the same length of time, or spread their spending across the same businesses. A cruise passenger stepping ashore for a day is not the same economic proposition as a visitor staying in a hotel for a week. Arrival counts tell us how many people came through the ports; they tell us much less about the economic activity those visits generated.
 
-The result: the hotels that remained were fuller. USVIBER reports 66.3% occupancy in 2024, up 9.6 percentage points from 2016. Higher occupancy on a smaller inventory means the remaining hotels were working harder, not that the system had rebuilt. Visitors competed for a smaller supply of rooms.
+Spending adds another piece of the picture. Reported visitor expenditure reached $1.829 billion in 2024, almost back to its 2016 level in current dollars. Adjusted for inflation, however, the estimate was only about 75% of its 2016 value.
 
-::: {#fig-recovery}
-![](../figures/publication/figOV_recovery_light.png){.light-content fig-alt="Line chart comparing key recovery indicators indexed to 2016 = 100"}
+::: {#fig-expenditure}
+![](../figures/publication/figOV_expenditure_light.png){.light-content fig-alt="Line chart comparing nominal and inflation-adjusted visitor expenditure in the USVI from 2000 to 2024, with the 2016 real expenditure level marked"}
 
-![](../figures/publication/figOV_recovery_dark.png){.dark-content fig-alt="Line chart comparing key recovery indicators indexed to 2016 = 100"}
+![](../figures/publication/figOV_expenditure_dark.png){.dark-content fig-alt="Line chart comparing nominal and inflation-adjusted visitor expenditure in the USVI from 2000 to 2024, with the 2016 real expenditure level marked"}
 
-Four indicators indexed independently to 2016 = 100. Latest observation years differ: visitors through 2024, employment through 2025.
+Visitor expenditure in current dollars and approximate 2016 dollars. The inflation adjustment uses mainland CPI-U because a consistent USVI-specific consumer price index is not available.
 :::
 
-The result of a smaller inventory is a higher published occupancy rate on a smaller stock. USVIBER reports 66.3% occupancy in 2024, 9.6 percentage points above the 56.7% reported in 2016. Higher utilization on a smaller base does not mean more occupied room-nights overall — it means the remaining inventory was used more intensively.
+That difference is consequential, but the real-spending figure deserves a qualification. The territory lacks a consistent, reliable consumer price index for the period needed here, so mainland CPI-U serves as a proxy. It is a reasonable way to explore the scale of the change, not a precise measure of what visitor dollars could buy in the Virgin Islands. The nominal figure is straightforward; the real estimate is necessarily less certain.
 
-## Employment
+Still, the gap raises a question worth asking: how much tourism activity has returned, and how much economic value does it represent compared with before?
 
-Here is one of the more striking findings. In 2025, employment in the broad Leisure and Hospitality sector — the workforce running hotels, restaurants, bars, and entertainment venues — was at 84% of its 2016 annual average, while visitor arrivals were at 97%. Visitor counts approaching their former level, with an employment sector still operating below its pre-hurricane scale.
+## Fewer rooms, fuller hotels
 
-The two don't have to move in lockstep. A smaller hotel inventory operating at higher occupancy may need fewer workers per visitor than a larger inventory would. Changes in how long visitors stay, how they spend, and what they book all affect the relationship between arrival counts and jobs. FRED's Leisure and Hospitality series covers NAICS 71 and 72 — arts, entertainment, accommodation, food services — not just tourism employment. These caveats are real, but they don't erase the gap.
+The visitor economy also has a physical footprint. Hotels, guesthouses, restaurants, excursion operators, transport services, and the people who keep them running all need capacity. That capacity has not returned in step with arrivals.
 
-One additional fact worth noting: the annual employment average in 2018, the year after the hurricanes, was 4.23 thousand. In 2020, the COVID year, it was 4.89 thousand. The 2018 average was lower. The storms disrupted this employment measure more severely than the pandemic did — a measure of how differently physical destruction operates compared to demand suppression.
+The USVIBER hotel survey counted 3,819 rooms in 2016. By 2024, it counted 3,127—about one room in five gone. Census Bureau Economic Census snapshots show a similar contraction in guestrooms, though the Census and USVIBER figures cover different populations and should not be treated as one continuous series.
 
-QCEW data for Accommodation and Food Services (NAICS 72, the more focused sector) tell a consistent story: 6,775 jobs in 2016, a 2018 hurricane trough of 3,619, a 2020 COVID trough of 4,324, and 6,076 in 2025. Ninety percent of 2016, still below the pre-hurricane level.
+The remaining rooms were busier. USVIBER's annual occupancy indicator rose from 56.7% in 2016 to 66.3% in 2024. That's a welcome improvement for properties still operating, but occupancy is a percentage, not a measure of the size or health of the hotel industry. A smaller inventory can be more fully occupied without selling more room-nights overall.
 
-Neither source counts tourism jobs specifically. What they establish is that the hospitality labor market remained below its pre-hurricane scale in 2025 — the year visitor arrivals nearly matched 2016.
+There are possible explanations for the missing capacity that these data cannot settle. Some properties may have closed permanently or never fully recovered from the storms. Others may have shifted into vacation rentals and short-term accommodation, making conventional hotel inventories a less complete picture of where visitors stay. Visitors may also be taking shorter trips rather than spending a week or more on the islands. Those are plausible possibilities, not findings of this analysis.
 
-## What the economy registered
+The geographic pattern is uneven, too. By 2024, available hotel room-nights on St. Thomas and St. John were 75% of their 2016 level. On St. Croix, they were at 95%. The territory-wide shortfall is concentrated on the two islands most associated with the traditional hotel and cruise visitor economy.
 
-Nominal visitor spending in 2024 was $1.829 billion, 98% of 2016. After converting with a mainland price index — an imperfect proxy for USVI costs — real spending comes to roughly 75% of 2016. The accommodation and food services industry, measured by BEA value added, had not returned to its 2016 output level as of 2021, the latest available year — 87% of the baseline.
+## What the recovery looks like across the economy
 
-Territorial GDP was 5% above its 2016 level by 2022. This is a whole-economy number, not a tourism measure: it reflects government, construction, healthcare, and all other industries. It is not evidence that the tourism economy recovered. And the baseline it's recovering from was already diminished: BEA real GDP fell 33% between 2008 and 2015, coinciding with the closure of the Hovensa oil refinery in 2012. The 2016 baseline was already a substantially smaller economy than the decade before it.
+No single statistic can tell this story. I compared USVIBER's arrival figures with the World Bank's World Development Indicators to see whether the broad patterns held across independent sources. I examined hotel capacity using both USVIBER's annual inventory and the Census Bureau's periodic Economic Census counts. For employment, I compared federal Leisure and Hospitality statistics from FRED and the Bureau of Labor Statistics with QCEW payroll records, USVIBER's tourism employment estimates, and Census snapshots. The measures differ in coverage and definition; the point was not to make them agree, but to see whether the same broad story emerged despite those differences.
 
-## The answer
+It did. Across the indicators, visitor demand recovered more fully than the accommodation and labor systems behind it. The chart below puts selected measures on a common index, with each series set to its own 2016 level. It does not make hotel rooms, jobs, spending, and arrivals equivalent. It makes their different paths easier to see.
 
-The visitors came back. The economy they came back to was a different shape.
+::: {#fig-trajectories}
+![](../figures/publication/figOV_trajectories_light.png){.light-content fig-alt="Four-panel chart indexing air and cruise arrivals, nominal and real visitor spending, hotel room inventory, and leisure and hospitality employment and accommodation and food services value added to 2016 equals 100"}
 
-Hotel capacity was smaller, concentrated on islands that bore the most physical damage and haven't fully rebuilt. Employment in the tourism-adjacent workforce was still below its pre-hurricane scale in 2025. The accommodation industry's economic output hadn't recovered to its 2016 level. And the broader territorial economy, while modestly above 2016, was sitting on a depressed baseline.
+![](../figures/publication/figOV_trajectories_dark.png){.dark-content fig-alt="Four-panel chart indexing air and cruise arrivals, nominal and real visitor spending, hotel room inventory, and leisure and hospitality employment and accommodation and food services value added to 2016 equals 100"}
 
-None of that means the USVI is in permanent decline. Virgin Islands National Park drew an estimated `{python} nps25_k` thousand recreation visits in 2025, `{python} nps_pct`% of its 2016 total — above the pre-hurricane level by most estimates. Some measures are genuinely above baseline. But visitor counts approaching 2016 levels coexist with an accommodation system, a labor market, and an industry output that have not fully returned to their 2016 scale.
-
-:::{.closing-synthesis}
-That coexistence is what the evidence establishes: the demand side of the USVI tourism economy recovered faster and more completely than the supply side. **Visitors returned more fully than the economy that received them rebuilt.**
-
-That is a description of where the available data stand, not a verdict on the territory's long-term prospects. For that, you would need more time and different measures.
+Selected indicators indexed independently to 2016 = 100. The series begin in 2012; latest years differ. Real visitor spending uses mainland CPI-U as an approximate inflation proxy. Leisure and Hospitality employment and Accommodation and Food Services value added cover broader industries, not tourism alone.
 :::
 
-The analysis that follows examines the evidence source by source. It separates visitor counts, room capacity, employment definitions, output measures, and the methodological limits that determine what each comparison can and cannot support.
+The latest observations bring the divergence into sharper focus. Air arrivals were above baseline. Cruise passengers, visitor spending, hotel rooms, employment, and industry output were not. The dates are not identical: the visitor, spending, and hotel figures extend through 2024; employment through 2025; and the latest industry-output estimate is from 2021.
+
+::: {#fig-endpoints}
+![](../figures/publication/figOV_endpoints_light.png){.light-content fig-alt="Horizontal dot plot comparing the latest available observation for seven USVI tourism and economic indicators against their 2016 levels, with a vertical reference line at 100 percent"}
+
+![](../figures/publication/figOV_endpoints_dark.png){.dark-content fig-alt="Horizontal dot plot comparing the latest available observation for seven USVI tourism and economic indicators against their 2016 levels, with a vertical reference line at 100 percent"}
+
+Latest available observation for each series, expressed as a percentage of its own 2016 level. The endpoint years differ, and the underlying measures are not directly comparable.
+:::
+
+The employment gap is particularly important. In 2025, the broad Leisure and Hospitality sector employed about 84% as many people as in 2016. A narrower measure of Accommodation and Food Services, using QCEW payroll records, stood at 90%. These are not counts of tourism workers alone, and they measure different parts of the labor market. But both indicate that a near-return in visitor numbers has not produced a comparable return in employment.
+
+For the people whose livelihoods depend on shifts, tips, room turns, restaurant covers, excursions, and retail sales, that difference is not abstract. Fewer jobs—or fewer hours and less predictable work—can mean a very different recovery from the one suggested by an arrival count. The data here cannot tell us how individual household budgets have fared, or whether the jobs that remain offer the same stability and earning opportunities as before. They do show that the labor market has not kept pace with the return of visitors.
+
+## A bigger economy, with an incomplete picture
+
+The wider economy appears to have done better. Real territorial GDP reached 105% of its 2016 level in 2022. But GDP measures the entire economy, not tourism. Government, construction, healthcare, and other industries all contribute. The accommodation and food services industry—the closest available BEA measure to a visitor-facing sector—stood at 87% of its 2016 level in 2021.
+
+That difference is suggestive, not a clean accounting of tourism's recovery. Accommodation and Food Services includes business serving residents as well as visitors, while tourism-related transportation, retail, and recreation are counted elsewhere. Federal disaster-recovery spending and the influx of outside contractors also brought substantial economic activity to the territory. Recovery workers needed places to stay, meals, transport, and other services. That activity helped sustain local businesses, but it is not the same thing as a return to the pre-storm visitor economy. The territory's recovery effort is expected to involve roughly $25 billion in federal funding over a period of 10 to 15 years, much of it directed toward rebuilding infrastructure and resilience. ^[[USVI Office of Disaster Recovery](https://www.usviodr.com/2017-hurricanes/)] ^[RAND Corporation, [_Federal Policy Changes Are Needed to Accelerate Rebuilding Infrastructure in the U.S. Virgin Islands_](https://www.rand.org/pubs/research_briefs/RBA3081-1.html)]
+
+There is an unfortunate gap in the economic record just as this story reaches its later chapters. BEA's last published USVI GDP estimates cover 2022, with industry-level estimates ending in 2021. In 2025, the Office of Insular Affairs paused the funding that supports the territorial accounts while it assesses how to improve the underlying economic statistics. BEA consequently paused production. The archived figures remain available, but the series will not tell us what happened to GDP or industry output in the years that followed. ^[[BEA's notice on the pause](https://www.bea.gov/news/2024/gross-domestic-product-us-virgin-islands-2022)]
+
+The timing is frustrating. The territory is still rebuilding, and the visitor economy is still changing. Just when it would be useful to see whether the gap between visitor demand and industry activity is narrowing, one of the few comprehensive measures of the territorial economy has stopped.
+
+## What counts as recovery?
+
+The evidence points to a clear but incomplete answer. Visitors have largely returned. The physical capacity to accommodate them has not. Employment remains below its earlier level, and the latest industry-output figures show a visitor-relevant sector still catching up. The wider economy has moved above its 2016 baseline, but that baseline was already depressed after years of economic contraction.
+
+The numbers cannot tell us exactly why the gaps persist. They cannot determine whether short-term rentals have displaced conventional hotel rooms, whether visitors are staying for fewer nights, whether businesses are operating with leaner staffs, or how much of the apparent recovery is being sustained by disaster-related activity rather than visitor spending. Those questions deserve further investigation.
+
+Nor can an annual visitor total tell us whether a bartender gets enough shifts, whether a hotel worker can count on a full week, or whether a small excursion operator has enough business to make it through the slow season. Those are the human dimensions of an economy that depends heavily on a variable stream of visitors. They are not measured here, but they are part of what the economic indicators represent.
+
+The Virgin Islands have endured a remarkable sequence of economic shocks: the long decline after 2008, the loss of Hovensa, fiscal strain, two devastating hurricanes, and a global pandemic. Federal recovery funds have helped rebuild infrastructure and support economic activity. Tourism has returned in substantial numbers. But recovery is not a single event, and it is not captured by the number of people stepping off a plane or a ship.
+
+**The visitors came back. The economy that welcomed them back was still catching up.**
+
+The pages that follow examine the evidence in detail: who visited, where they stayed, what happened to jobs and businesses, and what the available economic accounts can—and cannot—tell us about the recovery.
 
 [Read the full analysis →](analysis.qmd){.to-analysis-link}
+
+![Trunk Bay, Virgin Islands National Park, St. John, USVI](images/trunk_bay_panorama.jpg){align="center" alt="Trunk Bay, Virgin Islands National Park"}

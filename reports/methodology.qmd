@@ -129,3 +129,5 @@ The analysis is constrained by differences in source coverage, definitions, repo
 The project separates acquisition, validation, cleaning, hotel extraction, and chart construction into modules under `src/`. Raw source files are retained separately from processed datasets. Processed hotel statistics are generated from the curated extraction files; the analysis loads the resulting annual dataset.
 
 The analysis scripts and source registry document the inputs and transformations used to produce the figures and comparisons. Data-quality decisions are recorded in the validation log.
+
+![Trunk Bay, Virgin Islands National Park, St. John, USVI](images/trunk_bay_panorama.jpg){align="center" alt="Trunk Bay, Virgin Islands National Park"}

@@ -49,5 +49,7 @@ Missing observations are not interpolated. Partial-year figures, changes in sour
 - [FRED — Federal Reserve Bank of St. Louis](https://fred.stlouisfed.org/)
 - [BLS — Quarterly Census of Employment and Wages](https://www.bls.gov/cew/)
 - [U.S. Census Bureau — Economic Census](https://www.census.gov/programs-surveys/economic-census.html)
-- [Bureau of Economic Analysis — GDP by U.S. Territory](https://www.bea.gov/data/gdp/gdp-american-samoa-guam-commonwealth-northern-mariana-islands-us-virgin-islands)
+- [Bureau of Economic Analysis — GDP for the U.S. Virgin Islands (USVI)](https://www.bea.gov/data/gdp/gdp-us-virgin-islands-usvi)
 - [National Park Service — IRMA Statistics](https://irma.nps.gov/Stats/)
+
+![Trunk Bay, Virgin Islands National Park, St. John, USVI](images/trunk_bay_panorama.jpg){align="center" alt="Trunk Bay, Virgin Islands National Park"}

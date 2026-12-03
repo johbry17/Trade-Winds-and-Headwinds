@@ -21,6 +21,7 @@ source("R/plot_accommodation.R")
 source("R/plot_employment.R")
 source("R/plot_economy.R")
 source("R/plot_recovery.R")
+source("R/plot_overview.R")
 
 # Ensure output directory exists
 dir.create("figures/publication", recursive = TRUE, showWarnings = FALSE)
@@ -49,7 +50,6 @@ save_fig <- function(plot_obj, name, mode,
 # Figure registry: list(name, fn, width, height)
 # ---------------------------------------------------------------------------
 figures <- list(
-  list(name = "figOV_arrivals",             fn = plot_arrivals),
   list(name = "fig01_arrivals",             fn = plot_arrivals_comparison),
   list(name = "fig02_expenditure",          fn = plot_expenditure),
   list(name = "fig02a_nps_visits",          fn = plot_nps_visits),
@@ -58,12 +58,15 @@ figures <- list(
   list(name = "fig05_island_hotel",         fn = plot_island_hotel, height = 9),
   list(name = "fig06_fred_employment",      fn = plot_fred_employment, height = 4.5),
   list(name = "fig07_employment_comparison", fn = plot_employment_comparison),
-  list(name = "fig07a_employment_sources", fn = plot_employment_sources),
-  list(name = "fig08_gdp_af",              fn = plot_gdp_af),
-  list(name = "fig09_af_share",            fn = plot_af_share),
+  list(name = "fig07a_employment_sources",  fn = plot_employment_sources),
+  list(name = "fig08_gdp_af",               fn = plot_gdp_af),
+  list(name = "fig09_af_share",             fn = plot_af_share),
   list(name = "fig09a_2021_recovery_snapshot", fn = plot_2021_recovery_snapshot, height = 4),
-  list(name = "fig10_recovery",            fn = plot_recovery, height = 10),
-  list(name = "figOV_recovery",            fn = plot_overview_recovery)
+  list(name = "fig10_recovery",             fn = plot_recovery, height = 10),
+  list(name = "figOV_arrivals",             fn = plot_overview_arrivals),
+  list(name = "figOV_expenditure",          fn = plot_overview_expenditure),
+  list(name = "figOV_trajectories",         fn = plot_overview_trajectories, height = 7),
+  list(name = "figOV_endpoints",            fn = plot_overview_endpoints, height = 4)
 )
 
 # ---------------------------------------------------------------------------

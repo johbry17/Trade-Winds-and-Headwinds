@@ -238,10 +238,11 @@ plot_overview_arrivals <- function(mode = "light") {
     labs(
       x = NULL,
       y = "Annual visitors",
-      title = "Air Arrivals Recovered; Cruise Arrivals Have Not",
+      title = "Air Arrivals Surpassed Baseline; Cruise Traffic Has Not",
       subtitle = "2016 and 2024 marked for comparison",
-      caption = source_note(
-        "Source: USVIBER Annual Tourism Indicators (TOUR24; TOUR10 historical gap-fill)."
+      caption = paste0(
+        "Source: USVIBER Annual Tourism Indicators. ",
+        "Published total visitors are reported separately; air and cruise counts should not be assumed to sum to the total."
       )
     ) +
     theme_tw(mode) +
@@ -340,10 +341,11 @@ plot_overview_expenditure <- function(mode = "light") {
     labs(
       x = NULL,
       y = "Visitor expenditure (millions USD)",
-      title = "Visitor Spending Nears Its 2016 Level in Dollars, Not Purchasing Power",
-      subtitle = "Nominal is in current dollars; real is inflation-adjusted using mainland CPI, not a USVI CPI",
-      caption = source_note(
-        "Source: USVIBER. Real expenditure is approximate; mainland CPI-U is used as an inflation proxy."
+      title = "Visitor Spending Nearly Recovered in Dollars, Not Purchasing Power",
+      subtitle = "Current dollars compared with approximate inflation-adjusted expenditure",
+      caption = paste0(
+        "Source: USVIBER. ",
+        "Real expenditure is approximate, adjusted using mainland CPI-U as an inflation proxy; it is not a USVI-specific price index."
       )
     ) +
     theme_tw(mode) +
@@ -436,16 +438,13 @@ plot_overview_trajectories <- function(mode = "light") {
     labs(
       x = NULL,
       y = "Index (2016 = 100)",
-      title = "The Tourism Economy Recovered at Different Speeds",
+      title = "Visitors Returned Faster Than the Tourism Economy Recovered",
       subtitle = "Selected indicators indexed independently to 2016 = 100",
-      caption = source_note(
-        paste(
-          "Sources: USVIBER, FRED/BLS, BEA.",
-          "Each series is independently indexed to 2016 = 100.",
-          "Real spending adjusted using mainland CPI-U, not a USVI CPI.",
-          "\nL&H employment covers the broader Leisure & Hospitality sector;",
-          "A&F real value added covers Accommodation & Food Services, not tourism alone."
-        )
+      caption = paste0(
+        "Sources: USVIBER, FRED/BLS, BEA. ",
+        "Each series is independently indexed to 2016 = 100; the series begin in 2012 and latest observation years differ.",
+        "\nLeisure & Hospitality employment and Accommodation & Food Services value added cover broader industries, not tourism alone.",
+        "\nReal visitor spending is approximate, adjusted using mainland CPI-U."
       ),
     ) +
     theme_tw(mode) +
@@ -548,8 +547,8 @@ plot_overview_endpoints <- function(mode = "light") {
     labs(
       x = "Latest observation, % of 2016",
       y = NULL,
-      title = "Where the Indicators Stand Now",
-      subtitle = "Latest available observation for each series; endpoint years differ"
+      title = "Air Arrivals Are the Exception",
+      subtitle = "Latest available observation for each indicator; endpoint years differ"
     ) +
     theme_tw(mode) +
     theme(
@@ -560,14 +559,11 @@ plot_overview_endpoints <- function(mode = "light") {
 
   p +
     plot_annotation(
-      caption = source_note(
-        paste(
-          "Sources: USVIBER, FRED/BLS, BEA.",
-          "Each series is independently indexed to 2016 = 100.",
+      caption = paste0(
+          "Sources: USVIBER, FRED/BLS, BEA. ",
+          "Each series is independently indexed to 2016 = 100. ",
           "Real visitor expenditure is approximate, adjusted using mainland CPI-U.",
-          "\nL&H employment covers the broader Leisure & Hospitality sector;",
-          "A&F real value added covers Accommodation & Food Services, not tourism alone."
-        )
+          "\nLeisure & Hospitality employment and Accommodation & Food Services value added cover broader industries, not tourism alone."
       ),
       theme = theme_tw(mode) +
         theme(

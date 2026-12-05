@@ -1,5 +1,5 @@
 ---
-title: "Sources & Methodology"
+title: "Research Design & Methods"
 subtitle: "Citations, analytical choices, crosswalks, and known limitations"
 ---
 
@@ -130,4 +130,12 @@ The project separates acquisition, validation, cleaning, hotel extraction, and c
 
 The analysis scripts and source registry document the inputs and transformations used to produce the figures and comparisons. Data-quality decisions are recorded in the validation log.
 
-![Trunk Bay, Virgin Islands National Park, St. John, USVI](images/trunk_bay_panorama.jpg){align="center" alt="Trunk Bay, Virgin Islands National Park"}
+---
+
+![Trunk Bay, Virgin Islands National Park, St. John, USVI (Photo by author)](images/trunk_bay_panorama.jpg){alt="Trunk Bay, Virgin Islands National Park"}
+    
+#### Related pages
+
+- [Overview](http://127.0.0.1:5503/docs/reports/overview.html): The central narrative and principal findings.
+- [Analysis](http://127.0.0.1:5503/docs/reports/analysis.html): The resulting evidence, comparisons, and recovery scorecard.
+- [Data & Sources](http://127.0.0.1:5503/docs/reports/data-dictionary.html): Source documentation, variables, definitions, coverage, and known data-quality issues.

@@ -1,5 +1,5 @@
 ---
-title: "Data Dictionary"
+title: "Data & Sources"
 subtitle: "Sources, variables, units, coverage, and transformations"
 ---
 
@@ -52,4 +52,12 @@ Missing observations are not interpolated. Partial-year figures, changes in sour
 - [Bureau of Economic Analysis — GDP for the U.S. Virgin Islands (USVI)](https://www.bea.gov/data/gdp/gdp-us-virgin-islands-usvi)
 - [National Park Service — IRMA Statistics](https://irma.nps.gov/Stats/)
 
-![Trunk Bay, Virgin Islands National Park, St. John, USVI](images/trunk_bay_panorama.jpg){align="center" alt="Trunk Bay, Virgin Islands National Park"}
+---
+
+![Trunk Bay, Virgin Islands National Park, St. John, USVI (Photo by author)](images/trunk_bay_panorama.jpg){alt="Trunk Bay, Virgin Islands National Park"}
+
+#### Related pages
+
+- [Overview](http://127.0.0.1:5503/docs/reports/overview.html): The central narrative and principal findings.
+- [Analysis](http://127.0.0.1:5503/docs/reports/analysis.html): Evidence and comparisons across visitors, accommodation, employment, and economic output.
+- [Research Design & Methods](http://127.0.0.1:5503/docs/reports/methodology.html): Data processing, source reconciliation, analytical decisions, and reproducibility.

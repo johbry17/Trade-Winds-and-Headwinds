@@ -109,11 +109,11 @@ _](https://www.doi.gov/sites/default/files/1.-usvi-climate-vulnerability-and-ris
 
 The territory had already been through a difficult decade. The 2008 financial crisis disrupted travel and tourism across the Caribbean. Then, in 2012, the Hovensa refinery on St. Croix closed, taking a major employer, source of tax revenue, and pillar of the island's economy with it^[Bureau of Economic Analysis, [_Economic Activity in Virgin Islands Decreases in 2012 and 2011_](https://www.bea.gov/news/blog/2013-08-12/economic-activity-virgin-islands-decreases-2012-and-2011)]. Real territorial GDP fell sharply in the years that followed. By 2017, the government was also struggling with structural budget deficits and limited access to credit. The hurricanes did not strike a healthy economy. They struck one still trying to find its footing.  ^[Congressional Research Service, [_Economic and Fiscal Conditions in the U.S. Virgin Islands_](https://www.everycrsreport.com/reports/R45235.html)]
 
-![Image: NOAA/NASA Suomi NPP, September 20, 2017.](images/maria.webp){width=50%, align="center" alt="Hurricane Maria over St. Croix"}
+![Hurricane Maria passing St. Croix. (Photo: [NOAA/NASA Suomi NPP, September 20, 2017.](https://www.nesdis.noaa.gov/news/eye-of-hurricane-maria-approaches-puerto-rico))](images/maria.webp){width=50%, alt="Hurricane Maria over St. Croix"}
 
 Then came September 2017. Irma and Maria tore through the territory in the space of two weeks. Hotels closed. Homes, roads, power lines, and other infrastructure were damaged. The places visitors came to see—and the businesses and workers that served them—needed years to recover.
 
-![Image: Before and after Hurricane Irma over the Virgin Islands. Green islands before, brown and damaged islands after. Source: NASA Earth Observatory images by Joshua Stevens, using Landsat data from the U.S. Geological Survey.](images/satellite_pre_post_irma.jpg){width=50%, align="center" alt="Before and after Hurricane Irma over the Virgin Islands. Green islands before, brown and damaged islands after."}
+![Hurricane Irma Turns Caribbean Islands Brown. (Photo: [NASA Earth Observatory images by Joshua Stevens, using Landsat data from the U.S. Geological Survey.](https://science.nasa.gov/earth/earth-observatory/hurricane-irma-turns-caribbean-islands-brown-90952/))](images/satellite_pre_post_irma.jpg){width=50%, alt="Before and after Hurricane Irma over the Virgin Islands. Green islands before, brown and damaged islands after."}
 
 Three years later, COVID brought travel to a halt. Cruise ships stopped coming. Air arrivals collapsed. Businesses that had spent years rebuilding faced another extraordinary shock.
 
@@ -154,7 +154,7 @@ By 2024, visitor numbers were largely back. Air arrivals had surpassed their 201
 #| echo: false
 items = [
     ("Hotel inventory",       f"{rooms_pct}%",  "2024 vs. 2016 · USVIBER survey",          "below-baseline", min(rooms_pct / 125 * 100, 100)),
-    ("L&H employment",        f"{emp_pct25}%",  "2025 vs. 2016 annual mean · FRED/BLS",   "below-baseline", min(emp_pct25 / 125 * 100, 100)),
+    ("L&H employment",        f"{emp_pct25}%",  "2025 vs. 2016 · FRED/BLS",   "below-baseline", min(emp_pct25 / 125 * 100, 100)),
     ("Real territorial GDP",  f"{gdp_pct}%",    "2022 vs. 2016 · BEA (whole economy)",   "above-baseline", min(gdp_pct / 125 * 100, 100)),
     ("Real A&F value added",  f"{af_pct}%",     "2021 vs. 2016 · BEA (latest available)", "below-baseline", min(af_pct / 125 * 100, 100)),
 ]
@@ -273,6 +273,12 @@ The Virgin Islands have endured a remarkable sequence of economic shocks: the lo
 
 The pages that follow examine the evidence in detail: who visited, where they stayed, what happened to jobs and businesses, and what the available economic accounts can—and cannot—tell us about the recovery.
 
-[Read the full analysis →](analysis.qmd){.to-analysis-link}
+---
 
-![Trunk Bay, Virgin Islands National Park, St. John, USVI](images/trunk_bay_panorama.jpg){align="center" alt="Trunk Bay, Virgin Islands National Park"}
+![Trunk Bay, Virgin Islands National Park, St. John, USVI (Photo by author)](images/trunk_bay_panorama.jpg){alt="Trunk Bay, Virgin Islands National Park"}
+
+#### Explore the evidence
+
+- [Analysis](http://127.0.0.1:5503/docs/reports/analysis.html): Detailed comparisons of visitor activity, accommodation, employment, and economic output.
+- [Data & Sources](http://127.0.0.1:5503/docs/reports/data-dictionary.html): Sources, indicators, definitions, coverage, and data limitations.
+- [Research Design & Methods](http://127.0.0.1:5503/docs/reports/methodology.html): Research design, data preparation, analytical decisions, and reproducibility.

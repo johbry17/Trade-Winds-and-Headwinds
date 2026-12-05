@@ -42,7 +42,7 @@ Published USVIBER measures. The World Bank series uses a distinct measure and is
 
 Total visitors fell from 2.585 million in 2016 to 2.143 million in 2018, or 83% of the baseline. The pandemic produced a different interruption. Between 2019 and 2020, air visitors fell from 653,700 to 352,400, while cruise passengers fell from 1.433 million to 440,400. Cruise arrivals suffered the steeper collapse.
 
-By 2024, air visitors had reached 884,200—109% of their 2016 level. Cruise passengers stood at 1.600 million, or 90%; published total visitors reached 2.507 million, or 97%. The total makes the recovery look more uniform than it was. Air arrivals had surpassed their 2016 level; cruise traffic had not.
+By 2024, air visitors had reached 907,400—112% of their 2016 level. Cruise passengers stood at 1.600 million, or 90%; published total visitors reached 2.507 million, or 97%. The total makes the recovery look more uniform than it was. Air arrivals had surpassed their 2016 level; cruise traffic had not.
 
 That cruise shortfall also predates the hurricanes. Cruise arrivals declined from 2.08 million in 2014 to 1.78 million in 2016. In other words, cruise traffic was already losing ground before the hurricanes. The 2024 shortfall reflects a longer decline as well as the disruptions of 2017 and 2020; these data cannot tell us how much each contributed.
 
@@ -82,7 +82,7 @@ Visitor arrivals have largely returned, but the composition of that activity has
 
 | Measure | Benchmark | Latest | Value | Interpretation |
 |---|---:|---:|---:|---|
-| Air visitors | 2016 | 2024 | 109% | Above baseline |
+| Air visitors | 2016 | 2024 | 112% | Above baseline |
 | Cruise passengers | 2016 | 2024 | 90% | Below baseline |
 | Total visitors | 2016 | 2024 | 97% | Near baseline |
 | Total expenditure, nominal | 2016 | 2024 | 98% | Near baseline |
@@ -341,7 +341,7 @@ The central pattern is clear: visitor demand recovered more fully than the accom
 
 | Measure | Latest year | Value | Interpretation |
 |---|---:|---:|---|
-| Air visitors | 2024 | 109% | Above baseline |
+| Air visitors | 2024 | 112% | Above baseline |
 | Cruise passengers | 2024 | 90% | 	Below baseline; declining before 2017 |
 | Total visitors | 2024 | 97% | 	Near baseline; conceals different arrival trajectories |
 | Visitor expenditure, nominal | 2024 | 98% | Near baseline |

@@ -183,14 +183,14 @@ The question, then, isn't simply whether tourism came back. It's what came back 
 
 ## Nearly as many visitors. Not the same spending power.
 
-The contrast is clearest when arrivals are separated by how people get here. In 2024, the territory recorded 2.507 million total visitors, 97% of its 2016 figure. But air arrivals had reached 109% of baseline, while cruise passengers stood at 90%. The headline total conceals two different recoveries—and a cruise industry that had already been losing ground before the hurricanes.
+The contrast is clearest when arrivals are separated by how people get here. In 2024, the territory recorded 2.507 million total visitors, 97% of its 2016 figure. But air arrivals had reached 112% of baseline, while cruise passengers stood at 90%. The headline total conceals two different recoveries—and a cruise industry that had already been losing ground before the hurricanes.
 
 ::: {#fig-arrivals}
 ![](../figures/publication/figOV_arrivals_light.png){.light-content fig-alt="Line chart showing air visitor arrivals, cruise passenger arrivals, and published total visitors in the USVI from 2000 to 2024, with markers for the 2017 hurricanes and 2020 pandemic"}
 
 ![](../figures/publication/figOV_arrivals_dark.png){.dark-content fig-alt="Line chart showing air visitor arrivals, cruise passenger arrivals, and published total visitors in the USVI from 2000 to 2024, with markers for the 2017 hurricanes and 2020 pandemic"}
 
-Published USVIBER measures of air arrivals, cruise passengers, and total visitors. The separate arrival counts should not be assumed to sum to the published total.
+Published USVIBER measures of air arrivals, cruise passengers, and total visitors.
 :::
 
 The distinction matters. Air visitors and cruise passengers do not necessarily spend the same way, stay for the same length of time, or spread their spending across the same businesses. A cruise passenger stepping ashore for a day is not the same economic proposition as a visitor staying in a hotel for a week. Arrival counts tell us how many people came through the ports; they tell us much less about the economic activity those visits generated.
@@ -202,7 +202,7 @@ Spending adds another piece of the picture. Reported visitor expenditure reached
 
 ![](../figures/publication/figOV_expenditure_dark.png){.dark-content fig-alt="Line chart comparing nominal and inflation-adjusted visitor expenditure in the USVI from 2000 to 2024, with the 2016 real expenditure level marked"}
 
-Visitor expenditure in current dollars and approximate 2016 dollars. The inflation adjustment uses mainland CPI-U because a consistent USVI-specific consumer price index is not available.
+Visitor expenditure in current dollars and approximate 2016 dollars.
 :::
 
 That difference is consequential, but the real-spending figure deserves a qualification. The territory lacks a consistent, reliable consumer price index for the period needed here, so mainland CPI-U serves as a proxy. It is a reasonable way to explore the scale of the change, not a precise measure of what visitor dollars could buy in the Virgin Islands. The nominal figure is straightforward; the real estimate is necessarily less certain.
@@ -232,7 +232,7 @@ It did. Across the indicators, visitor demand recovered more fully than the acco
 
 ![](../figures/publication/figOV_trajectories_dark.png){.dark-content fig-alt="Four-panel chart indexing air and cruise arrivals, nominal and real visitor spending, hotel room inventory, and leisure and hospitality employment and accommodation and food services value added to 2016 equals 100"}
 
-Selected indicators indexed independently to 2016 = 100. The series begin in 2012; latest years differ. Real visitor spending uses mainland CPI-U as an approximate inflation proxy. Leisure and Hospitality employment and Accommodation and Food Services value added cover broader industries, not tourism alone.
+Selected indicators indexed independently to 2016 = 100. The series begin in 2012; latest years differ.
 :::
 
 The latest observations bring the divergence into sharper focus. Air arrivals were above baseline. Cruise passengers, visitor spending, hotel rooms, employment, and industry output were not. The dates are not identical: the visitor, spending, and hotel figures extend through 2024; employment through 2025; and the latest industry-output estimate is from 2021.
@@ -242,7 +242,7 @@ The latest observations bring the divergence into sharper focus. Air arrivals we
 
 ![](../figures/publication/figOV_endpoints_dark.png){.dark-content fig-alt="Horizontal dot plot comparing the latest available observation for seven USVI tourism and economic indicators against their 2016 levels, with a vertical reference line at 100 percent"}
 
-Latest available observation for each series, expressed as a percentage of its own 2016 level. The endpoint years differ, and the underlying measures are not directly comparable.
+Latest available observation for each series, expressed as a percentage of its own 2016 level. Note especially the 2021 endpoint for industry output; BEA no longer produces territory GDP statistics due to lack of funding. ^[Editorializing here: Support civic data! [BEA notice on the pause](https://www.bea.gov/news/2024/gross-domestic-product-us-virgin-islands-2022)]
 :::
 
 The employment gap is particularly important. In 2025, the broad Leisure and Hospitality sector employed about 84% as many people as in 2016. A narrower measure of Accommodation and Food Services, using QCEW payroll records, stood at 90%. These are not counts of tourism workers alone, and they measure different parts of the labor market. But both indicate that a near-return in visitor numbers has not produced a comparable return in employment.

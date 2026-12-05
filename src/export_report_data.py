@@ -415,7 +415,7 @@ def validate(
         # (description, actual, expected, tolerance_pct)
         ("Air visitors 2024 (thousands)",
          visitors.loc[visitors["year"] == 2024, "air_visitors"].iloc[0],
-         884.2, 0.1),
+         907.4, 0.1),
         ("Cruise passengers 2024 (thousands)",
          visitors.loc[visitors["year"] == 2024, "cruise_passengers"].iloc[0],
          1599.8, 0.1),

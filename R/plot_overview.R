@@ -241,8 +241,7 @@ plot_overview_arrivals <- function(mode = "light") {
       title = "Air Arrivals Surpassed Baseline; Cruise Traffic Has Not",
       subtitle = "2016 and 2024 marked for comparison",
       caption = paste0(
-        "Source: USVIBER Annual Tourism Indicators. ",
-        "Published total visitors are reported separately; air and cruise counts should not be assumed to sum to the total."
+        "Source: USVIBER Annual Tourism Indicators."
       )
     ) +
     theme_tw(mode) +

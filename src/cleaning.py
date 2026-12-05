@@ -464,6 +464,9 @@ def load_usviber_combined(
     merged seamlessly. The tourist/excursionist series carries a discontinuity
     flag at the 2010 boundary due to revisions between publications.
 
+    The 2024 air_visitors value is corrected based on the 2025 Air Arrivals Report, 
+    while retaining the original TOUR24 source value for provenance.
+
     See load_usviber_tour10() for a full description of the revision pattern.
     Rows with year < 2000 from TOUR10 are excluded from the combined series.
     """
@@ -482,6 +485,12 @@ def load_usviber_combined(
         .sort_values("year")
         .reset_index(drop=True)
     )
+
+    # Documented source correction:
+    # TOUR24 reports 884.2k air visitors for 2024. The 2025 USVIBER
+    # Air Arrivals Report subsequently reports 907,366 for that year.
+    # Retain the raw source value; apply the later official figure here.
+    combined.loc[combined["year"] == 2024, "air_visitors"] = 907.4
 
     if deflate:
         cpi = load_cpi_annual(base_year=cpi_base_year)[["year", "cpi_index"]]

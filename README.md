@@ -53,7 +53,7 @@ The indicators describe an uneven recovery rather than a return to the same tour
 | Indicator | Latest observation | Relative to 2016 |
 |---|---:|---:|
 | Total visitor arrivals | 2024 | 97% |
-| Air visitors | 2024 | 109% |
+| Air visitors | 2024 | 112% |
 | Cruise passengers | 2024 | 90% |
 | Visitor expenditure, nominal | 2024 | 98% |
 | Visitor expenditure, real (approx.) | 2024 | 75% |
@@ -66,7 +66,7 @@ The indicators describe an uneven recovery rather than a return to the same tour
 
 Several findings stand out:
 
-- **Visitor arrivals nearly recovered, but the mix changed.** Total arrivals reached 97% of their 2016 level in 2024. Air visitors reached 109%, while cruise passengers reached 90%. Cruise traffic was already declining before the 2017 hurricanes.
+- **Visitor arrivals nearly recovered, but the mix changed.** Total arrivals reached 97% of their 2016 level in 2024. Air visitors reached 112%, while cruise passengers reached 90%. Cruise traffic was already declining before the 2017 hurricanes.
 - **Nominal visitor spending nearly recovered; its real value did not.** Total expenditure reached 98% of its 2016 nominal value in 2024. Adjusted using mainland CPI-U, the approximate real estimate was 75% of baseline.
 - **Accommodation capacity remained constrained.** Reported hotel-room inventory stood at 82% of its 2016 level in 2024. Occupancy increased despite the smaller inventory.
 - **Employment lagged visitor volume.** The broad Leisure and Hospitality employment measure reached 91% of its 2016 level in 2024, then fell to 84% in 2025. QCEW Accommodation and Food Services employment stood at 90% in 2025.

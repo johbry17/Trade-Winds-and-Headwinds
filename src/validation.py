@@ -87,18 +87,21 @@ DATA_QUALITY_LOG: list[DQIssue] = [
     ),
     DQIssue(
         severity="MEDIUM",
-        source="USVIBER TOUR24.pdf",
-        variable="air_visitors: do not assume tourists + air_excursionists = air_visitors",
+        source="USVIBER TOUR24; 2025 Air Arrivals Report",
+        variable="air_visitors (2024)",
         evidence=(
-            "USVIBER reports air_visitors separately; it is not reliably reconstructed "
-            "from tourists plus air_excursionists. Year 2024: air_visitors = 884.2k; "
-            "tourists = 380.3k; air_excursionists = 527.1k; sum = 907.4k ≠ 884.2k. "
-            "The identity is not universally valid in the published data."
+            "TOUR24 reports 884.2k air visitors for 2024. The subsequent "
+            "2025 Air Arrivals Report reports 907,366 for 2024. The latter "
+            "agrees with the sum of TOUR24's 2024 tourists (380.3k) and air "
+            "excursionists (527.1k), which yields 907.4k after rounding. The "
+            "discrepancy is 23.2k (2.6%)."
         ),
         recommended_treatment=(
-            "Use published air_visitors directly. Use air_visitors and "
-            "cruise_passengers as the modal breakdown; use tourists and "
-            "excursionists as the overnight/day-tripper breakdown."
+            "Retain the original TOUR24 value for provenance. Use 907.4k "
+            "in the analytical dataset, applying a documented correction in "
+            "load_usviber_combined(). Do not modify the raw source file. "
+            "Do not generalize the 2024 correction into an assumption that "
+            "tourists + air_excursionists = air_visitors for every year."
         ),
     ),
     DQIssue(

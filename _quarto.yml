@@ -14,8 +14,8 @@ website:
   description: "Twenty-Five Years of Tourism and Economic Change in the U.S. Virgin Islands"
   site-url: "https://johbry17.github.io/Trade-Winds-and-Headwinds/"
   favicon: "reports/images/favicon.png"
-  # image: "images/open-graph.png"
-  # image-alt: "Trade Winds & Headwinds — Tourism and Economic Change in the U.S. Virgin Islands"
+  # image: "" # set open graph image in reports/_metadata.yml
+  # image-alt: ""
   open-graph: true
   twitter-card: true
   back-to-top-navigation: true

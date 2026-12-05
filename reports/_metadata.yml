@@ -1,0 +1,4 @@
+# Set open graph image for all reports,
+# otherwise quarto selects an image from each report's content
+image: "images/open_graph_trade_winds.png"
+image-alt: "Trade Winds & Headwinds — Tourism and Economic Change in the U.S. Virgin Islands"

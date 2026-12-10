@@ -60,15 +60,36 @@ plot_arrivals_comparison <- function(mode = "light") {
   long <- long |>
     mutate(series = factor(series, levels = series_order))
   
+  # Baseline and endpoint values, indexed to 2016 = 100%
+  annotations <- long |>
+    filter(
+      series != "World Bank international arrivals",
+      year %in% c(2016, 2024),
+      !is.na(value)
+    ) |>
+    select(series, year, value) |>
+    pivot_wider(names_from = year, values_from = value) |>
+    mutate(
+      pct = round(`2024` / `2016` * 100),
+      start_label = "100%",
+      end_label = paste0(series, "\n ", pct, "%"),
+      nudge_y = case_when(
+        series == "Air visitors" ~ 80,
+        series == "Cruise passengers" ~ 80,
+        series == "Total visitors" ~ 60,
+        TRUE ~ 0
+      )
+    )
+
+  # Anchor points for all series, including World Bank
   anchor_points <- long |>
     filter(
       !is.na(value),
-      series != "World Bank international arrivals"
-    ) |>
-    group_by(series) |>
-    filter(year == 2016 | year == 2024) |>
-    ungroup()
+      series != "World Bank international arrivals",
+      year %in% c(2016, 2024)
+    )
 
+  # Endpoint labels for all series
   endpoints <- long |>
     filter(!is.na(value)) |>
     group_by(series) |>
@@ -122,8 +143,40 @@ plot_arrivals_comparison <- function(mode = "light") {
     scale_color_manual(values = colors) +
     scale_linewidth_manual(values = widths, guide = "none") +
     scale_linetype_manual(values = linetypes, guide = "none") +
+    # 2016 baseline labels (USVIBER only)
     geom_text(
-      data = endpoints,
+      data = annotations,
+      aes(
+        x = 2016,
+        y = `2016`,
+        label = start_label,
+        color = series
+      ),
+      vjust = -1,
+      hjust = 0.1,
+      size = 2.9,
+      show.legend = FALSE
+    ) +
+    # 2024 endpoint labels (USVIBER percentages)
+    geom_text(
+      data = annotations,
+      aes(
+        x = 2024,
+        y = `2024` + nudge_y,
+        label = end_label,
+        color = series
+      ),
+      hjust = -0.08,
+      size = 2.9,
+      lineheight = 0.9,
+      show.legend = FALSE
+    ) +
+    # World Bank endpoint label (no percentage)
+    geom_text(
+      data = filter(
+        endpoints,
+        series == "World Bank international arrivals"
+      ),
       aes(
         label = as.character(series),
         y = value + nudge_y

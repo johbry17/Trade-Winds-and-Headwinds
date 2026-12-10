@@ -67,7 +67,10 @@ plot_capacity <- function(mode = "light") {
       title   = "The Territory Has Fewer Hotel Rooms Than It Did in 2016",
       subtitle = "USVIBER annual hotel inventory and the U.S. Census Bureau's Economic Census guestroom snapshots",
       caption = source_note(
-        "Source: USVIBER annual survey (continuous line); U.S. Census Bureau's Economic Census (diamond points, different population)"
+        paste0(
+          "Source: USVIBER annual survey (continuous line); U.S. Census Bureau's Economic Census (diamond points, different population).",
+          "\nThe sources measure different, related populations."
+        )
       )
     ) +
     theme_tw(mode)
@@ -105,7 +108,7 @@ plot_occupancy <- function(mode = "light") {
     ) +
     geom_line(
       data      = df_hotel |> filter(!is.na(occupancy_pct)),
-      aes(x = year, y = occupancy_pct, color = "Hotel PDF report"),
+      aes(x = year, y = occupancy_pct, color = "USVIBER hotel report"),
       linewidth = 0.9,
       linetype  = "dashed",
       na.rm     = TRUE
@@ -136,7 +139,7 @@ plot_occupancy <- function(mode = "light") {
     scale_color_manual(
       values = c(
         "USVIBER indicator" = pal$occupancy,
-        "Hotel PDF report"  = occ2_color,
+        "USVIBER hotel report"  = occ2_color,
         "Calculated"        = pal$rooms
       )
     ) +
@@ -155,7 +158,7 @@ plot_occupancy <- function(mode = "light") {
       title   = "Hotel Occupancy Rose as Room Inventory Shrunk",
       subtitle = "Three measures of occupancy, with different reporting populations and methods",
       caption = source_note(
-        "Source: USVIBER annual indicator (solid); USVIBER hotel PDF reports (dashed); calculated from room-nights (dotted)"
+        "Source: USVIBER annual indicator (solid); USVIBER annual hotel reports (dashed); calculated from room-nights occupied and available (dotted)"
       )
     ) +
     theme_tw(mode)
@@ -262,7 +265,7 @@ plot_occupancy <- function(mode = "light") {
 #       y       = "Index (2016 = 100)",
 #       title   = "STX Room Capacity Largely Recovered; STT Has Not",
 #       caption = source_note(
-#         "Source: USVIBER hotel PDF reports; island-level series. Index: 2016 = 100."
+#         "Source: USVIBER USVIBER hotel reports; island-level series. Index: 2016 = 100."
 #       )
 #     ) +
 #     theme_tw(mode) +
@@ -408,7 +411,7 @@ plot_island_hotel <- function(mode = "light") {
       title = "St. Croix Room Capacity Nearly Recovered; St. Thomas–St. John Did Not",
       subtitle = "Available and occupied room-nights indexed to 2016 = 100",
       caption = source_note(
-        "Source: USVIBER hotel PDF reports."
+        "Source: USVIBER annual hotel reports."
       ),
       theme = theme_tw(mode) +
         theme(

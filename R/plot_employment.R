@@ -63,7 +63,7 @@ plot_fred_employment <- function(mode = "light") {
       y       = "Employees (jobs)",
       title   = "Leisure and Hospitality Employment Remains Below Its 2016 Level",
       caption = source_note(
-        "Source: FRED/BLS USVI Leisure & Hospitality (NAICS 71+72); annual values are means of monthly SA observations"
+        "Source: FRED/BLS USVI Leisure & Hospitality (NAICS 71+72); annual values are means of monthly seasonally adjusted observations"
       )
     ) +
     theme_tw(mode) +

@@ -317,7 +317,7 @@ See `requirements.txt` for package versions and minimum requirements.
 
 ## License
 
-Original written content, documentation, and visualizations are licensed under [CC BY 4.0](LICENSE.md). Source code is licensed separately under the [MIT License](LICENSE-CODE).
+Original written content, documentation, and visualizations are licensed under [CC BY 4.0](LICENSE.md). Source code is licensed separately under the [MIT License](LICENSE-CODE.md).
 
 Third-party data and materials remain subject to their respective licenses and terms of use. The licenses for original project materials do not grant additional rights to third-party datasets, photographs, or other assets.
 

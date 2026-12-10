@@ -166,14 +166,18 @@ plot_overview_arrivals <- function(mode = "light") {
       )
     )
 
-  endpoints <- long |>
-    filter(!is.na(value)) |>
-    group_by(series) |>
-    filter(year == max(year)) |>
-    ungroup() |>
+  # Baseline and endpoint values, indexed to 2016 = 100%
+  annotations <- long |>
+    filter(year %in% c(2016, 2024), !is.na(value)) |>
+    select(series, year, value) |>
+    pivot_wider(names_from = year, values_from = value) |>
     mutate(
+      pct = round(`2024` / `2016` * 100),
+      start_label = "100%",
+      end_label = paste0(pct, "%"),
+      end_label = paste0(series, "\n ", end_label),
       nudge_y = case_when(
-        series == "Air arrivals" ~ 80,
+        series == "Air arrivals" ~ 60,
         series == "Cruise passengers" ~ 80,
         series == "Total visitors" ~ 60,
         TRUE ~ 0
@@ -181,10 +185,7 @@ plot_overview_arrivals <- function(mode = "light") {
     )
 
   anchor_points <- long |>
-    filter(!is.na(value)) |>
-    group_by(series) |>
-    filter(year == 2016 | year == 2024) |>
-    ungroup()
+    filter(!is.na(value), year %in% c(2016, 2024))
 
   line_widths <- c(
     "Air arrivals" = 1.1,
@@ -217,14 +218,32 @@ plot_overview_arrivals <- function(mode = "light") {
         "Total visitors" = pal$total
       )
     ) +
+    # 2016 baseline labels
     geom_text(
-      data = endpoints,
+      data = annotations,
       aes(
-        label = series,
-        y = value + nudge_y
+        x = 2016,
+        y = `2016`,
+        label = start_label,
+        color = series
+      ),
+      vjust = -1,
+      hjust = 0.1,
+      size = 2.9,
+      show.legend = FALSE
+    ) +
+    # 2024 endpoint labels
+    geom_text(
+      data = annotations,
+      aes(
+        x = 2024,
+        y = `2024` + nudge_y,
+        label = end_label,
+        color = series
       ),
       hjust = -0.08,
       size = 2.9,
+      lineheight = 0.9,
       show.legend = FALSE
     ) +
     scale_x_continuous(
@@ -280,6 +299,14 @@ plot_overview_expenditure <- function(mode = "light") {
   endpoints <- long |>
     filter(year == 2024, !is.na(value))
 
+  percentages <- long |>
+    filter(year %in% c(2016, 2024), !is.na(value)) |>
+    select(series, year, value) |>
+    pivot_wider(names_from = year, values_from = value) |>
+    mutate(
+      pct = paste0(round(`2024` / `2016` * 100), "%")
+    )
+
   reference <- long |>
     filter(year == 2016, series == "Real (2016 USD)") |>
     pull(value)
@@ -302,7 +329,7 @@ plot_overview_expenditure <- function(mode = "light") {
       "text",
       x = 2000,
       y = reference,
-      label = "2016 level",
+      label = "2016 level (100%)",
       color = pal$benchmark,
       hjust = 0,
       vjust = -0.5,
@@ -321,11 +348,26 @@ plot_overview_expenditure <- function(mode = "light") {
       ),
       guide = "none"
     ) +
+    # Endpoint labels
     geom_text(
       data = endpoints,
       aes(label = series),
       hjust = .6,
       vjust = -0.45,
+      size = 2.9,
+      show.legend = FALSE
+    ) +
+    # Percent change labels
+    geom_text(
+      data = percentages,
+      aes(
+        x = 2024,
+        y = `2024`,
+        label = pct,
+        color = series
+      ),
+      hjust = -0.08,
+      vjust = 1.5,
       size = 2.9,
       show.legend = FALSE
     ) +

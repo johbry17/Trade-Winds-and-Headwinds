@@ -2,7 +2,7 @@
 title: "Trade Winds & Headwinds"
 subtitle: "Twenty-Five Years of Tourism and Economic Change in the U.S. Virgin Islands, 2000–2025"
 author: "Bryan Johns"
-date: "November 2026"
+date: "December 2026"
 date-format: "MMMM YYYY"
 execute:
   cache: false
@@ -88,11 +88,11 @@ Twenty-Five Years of Tourism and Economic Change in the U.S. Virgin Islands
 :::
 
 ::: {.hero-meta}
-Bryan Johns · November 2026
+Bryan Johns · December 2026
 :::
 
 ::: {.hero-question}
-"The visitors came back. Did the economy?"
+A Visitor Economy in the Wake of Two Disasters
 :::
 ::::
 ::: {.img-attribution}
@@ -102,7 +102,7 @@ Photo: Sunil Pereira, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/
 
 Hurricanes Irma and Maria devastated the U.S. Virgin Islands in 2017. Then came COVID. Nearly a decade later, how much of the territory's visitor economy has recovered?
 
-## The visitors came back. Did the economy?
+## Two disruptions. The visitors came back. Did the economy?
 
 The U.S. Virgin Islands runs on visitors. They fill the hotels, board the boats, rent the cars, eat at the restaurants, and spend money in shops. Tourism isn't the whole economy, but it reaches into nearly every corner of it. One estimate put the total economic contribution of travel and tourism at nearly 32% of territorial gross domestic product (GDP) in 2016, including indirect and induced activity^[World Travel and Tourism Council, _Travel & Tourism Economic Impact 2017: U.S. Virgin Islands_, quoted in [U.S. Department of the Interior, _Climate Change Adaptation Planning Assessment and Implementation
 _](https://www.doi.gov/sites/default/files/1.-usvi-climate-vulnerability-and-risk-assessment-report-final.pdf)]. Estimates vary with what gets counted, but the basic point is hard to dispute: when tourism falters, the effects travel well beyond the hotel lobby. 

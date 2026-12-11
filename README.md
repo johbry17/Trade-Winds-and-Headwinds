@@ -35,6 +35,11 @@ Tourism is central to the USVI economy, but the measures commonly used to descri
 
 The analysis is descriptive rather than causal. It traces changes over time, compares indicators from different sources, and examines the territory's recovery against a common pre-hurricane baseline. It does not estimate the independent effects of either disaster or quantify the contribution of federal recovery spending.
 
+### The Project at a Glance  
+
+[![Methodology infographic showing the data sources, preparation, analytical comparisons, and timeline used to examine tourism and economic recovery in the U.S. Virgin Islands from 2000 to 2025.](figures/publication/trade_winds_methodology_overview.png)](figures/publication/trade_winds_methodology_overview.png)  
+_The study brings together tourism, accommodation, employment, and economic data from multiple sources, harmonizes measures with different definitions and coverage, and compares recovery across sectors and islands. The analysis is descriptive, not causal. **Click the infographic to view the full-size image.**_
+
 ## Published site
 
 [https://johbry17.github.io/Trade-Winds-and-Headwinds/](https://johbry17.github.io/Trade-Winds-and-Headwinds/)
@@ -104,39 +109,29 @@ See [Methods](https://johbry17.github.io/Trade-Winds-and-Headwinds/reports/metho
 
 ## Figures
 
-**Visitor arrivals, 2000–2024.**
-
-![USVI air visitors and cruise passengers from 2000 to 2024, with the 2017 hurricanes and 2020 pandemic marked, light theme.](figures/publication/figOV_arrivals_light.png#gh-light-mode-only)
-![USVI air visitors and cruise passengers from 2000 to 2024, with the 2017 hurricanes and 2020 pandemic marked, dark theme.](figures/publication/figOV_arrivals_dark.png#gh-dark-mode-only)
-
+**Visitor arrivals, 2000–2024.**  
+![USVI air visitors and cruise passengers from 2000 to 2024, with the 2017 hurricanes and 2020 pandemic marked, light theme.](figures/publication/figOV_arrivals_light.png#gh-light-mode-only)  
+![USVI air visitors and cruise passengers from 2000 to 2024, with the 2017 hurricanes and 2020 pandemic marked, dark theme.](figures/publication/figOV_arrivals_dark.png#gh-dark-mode-only)  
 *Visitor arrivals followed different paths through the two disruptions. By 2024, air arrivals had exceeded their 2016 level, while cruise passengers remained below it.*
 
-**Visitor expenditure, 2000–2024.**
-
-![USVI visitor expenditure in nominal and approximate real dollars from 2000 to 2024, light theme.](figures/publication/fig02_expenditure_light.png#gh-light-mode-only)
-![USVI visitor expenditure in nominal and approximate real dollars from 2000 to 2024, dark theme.](figures/publication/fig02_expenditure_dark.png#gh-dark-mode-only)
-
+**Visitor expenditure, 2000–2024.**  
+![USVI visitor expenditure in nominal and approximate real dollars from 2000 to 2024, light theme.](figures/publication/fig02_expenditure_light.png#gh-light-mode-only)  
+![USVI visitor expenditure in nominal and approximate real dollars from 2000 to 2024, dark theme.](figures/publication/fig02_expenditure_dark.png#gh-dark-mode-only)  
 *Nominal visitor expenditure nearly returned to its 2016 level. The approximate inflation-adjusted estimate remained substantially lower; mainland CPI-U is used as a proxy, not a USVI-specific price index.*
 
-**Hotel room-nights by island group, 2016–2024.**
-
-![Hotel room-nights available and occupied on St. Thomas–St. John and St. Croix, indexed to 2016, light theme.](figures/publication/fig05_island_hotel_light.png#gh-light-mode-only)
-![Hotel room-nights available and occupied on St. Thomas–St. John and St. Croix, indexed to 2016, dark theme.](figures/publication/fig05_island_hotel_dark.png#gh-dark-mode-only)
-
+**Hotel room-nights by island group, 2016–2024.**  
+![Hotel room-nights available and occupied on St. Thomas–St. John and St. Croix, indexed to 2016, light theme.](figures/publication/fig05_island_hotel_light.png#gh-light-mode-only)  
+![Hotel room-nights available and occupied on St. Thomas–St. John and St. Croix, indexed to 2016, dark theme.](figures/publication/fig05_island_hotel_dark.png#gh-dark-mode-only)  
 *By 2024, available room-nights had reached 75% of their 2016 level on St. Thomas–St. John, compared with 95% on St. Croix. Occupied room-nights had reached 81% and 101%, respectively.*
 
-**Employment trends across data sources.**
-
-![Comparison of USVI employment trends from multiple sources, indexed to 2016, light theme.](figures/publication/fig07a_employment_sources_light.png#gh-light-mode-only)
-![Comparison of USVI employment trends from multiple sources, indexed to 2016, dark theme.](figures/publication/fig07a_employment_sources_dark.png#gh-dark-mode-only)
-
+**Employment trends across data sources.**  
+![Comparison of USVI employment trends from multiple sources, indexed to 2016, light theme.](figures/publication/fig07a_employment_sources_light.png#gh-light-mode-only)  
+![Comparison of USVI employment trends from multiple sources, indexed to 2016, dark theme.](figures/publication/fig07a_employment_sources_dark.png#gh-dark-mode-only)  
 *Employment sources cover different industries and worker populations, but their indexed trends help show the scale and persistence of the post-hurricane shortfall.*
 
-**The recovery, across indicators.**
-
-![Seven USVI visitor-economy series indexed independently to their 2016 levels, including nominal and real visitor expenditure, light theme.](figures/publication/fig10_recovery_light.png#gh-light-mode-only)
-![Seven USVI visitor-economy series indexed independently to their 2016 levels, including nominal and real visitor expenditure, dark theme.](figures/publication/fig10_recovery_dark.png#gh-dark-mode-only)
-
+**The recovery, across indicators.**  
+![Seven USVI visitor-economy series indexed independently to their 2016 levels, including nominal and real visitor expenditure, light theme.](figures/publication/fig10_recovery_light.png#gh-light-mode-only)  
+![Seven USVI visitor-economy series indexed independently to their 2016 levels, including nominal and real visitor expenditure, dark theme.](figures/publication/fig10_recovery_dark.png#gh-dark-mode-only)  
 *There is no single recovery curve. The comparison includes air arrivals, cruise passengers, nominal and approximate real visitor expenditure, hotel rooms, Leisure and Hospitality employment, and Accommodation and Food Services real value added. The two expenditure series are alternative treatments of the same underlying measure, not independent indicators. Latest observations do not all refer to the same year.*
 
 ## Data sources

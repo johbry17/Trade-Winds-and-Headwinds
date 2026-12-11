@@ -136,6 +136,6 @@ The analysis scripts and source registry document the inputs and transformations
     
 #### Related pages
 
-- [Overview](http://127.0.0.1:5503/docs/reports/overview.html): The central narrative and principal findings.
-- [Analysis](http://127.0.0.1:5503/docs/reports/analysis.html): The resulting evidence, comparisons, and recovery scorecard.
-- [Data & Sources](http://127.0.0.1:5503/docs/reports/data-dictionary.html): Source documentation, variables, definitions, coverage, and known data-quality issues.
+- [Overview](overview.qmd): The central narrative and principal findings.
+- [Analysis](analysis.qmd): The resulting evidence, comparisons, and recovery scorecard.
+- [Data & Sources](data-dictionary.qmd): Source documentation, variables, definitions, coverage, and known data-quality issues.

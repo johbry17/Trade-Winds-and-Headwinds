@@ -374,6 +374,6 @@ The data establish that these parts of the economy have not recovered at the sam
 
 #### Related pages
 
-- [Overview](http://127.0.0.1:5503/docs/reports/overview.html): The central narrative and principal findings on the USVI tourism recovery.
-- [Data & Sources](http://127.0.0.1:5503/docs/reports/data-dictionary.html): Sources, variables, coverage, definitions, and data limitations.
-- [Research Design & Methods](http://127.0.0.1:5503/docs/reports/methodology.html): Research design, source reconciliation, calculations, and analytical limitations.
+- [Overview](overview.qmd): The central narrative and principal findings on the USVI tourism recovery.
+- [Data & Sources](data-dictionary.qmd): Sources, variables, coverage, definitions, and data limitations.
+- [Research Design & Methods](methodology.qmd): Research design, source reconciliation, calculations, and analytical limitations.

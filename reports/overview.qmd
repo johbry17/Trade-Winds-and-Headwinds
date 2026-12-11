@@ -289,6 +289,6 @@ Federal recovery funds have helped rebuild infrastructure and support economic a
 
 The pages that follow examine the evidence in detail: who visited, where they stayed, what happened to jobs and businesses, and what the available economic accounts can—and cannot—tell us about the recovery.
 
-- [Analysis](http://127.0.0.1:5503/docs/reports/analysis.html): Detailed comparisons of visitor activity, accommodation, employment, and economic output.
-- [Data & Sources](http://127.0.0.1:5503/docs/reports/data-dictionary.html): Sources, indicators, definitions, coverage, and data limitations.
-- [Research Design & Methods](http://127.0.0.1:5503/docs/reports/methodology.html): Research design, data preparation, analytical decisions, and reproducibility.
+- [Analysis](analysis.qmd): Detailed comparisons of visitor activity, accommodation, employment, and economic output.
+- [Data & Sources](data-dictionary.qmd): Sources, indicators, definitions, coverage, and data limitations.
+- [Research Design & Methods](methodology.qmd): Research design, data preparation, analytical decisions, and reproducibility.

@@ -58,6 +58,6 @@ Missing observations are not interpolated. Partial-year figures, changes in sour
 
 #### Related pages
 
-- [Overview](http://127.0.0.1:5503/docs/reports/overview.html): The central narrative and principal findings.
-- [Analysis](http://127.0.0.1:5503/docs/reports/analysis.html): Evidence and comparisons across visitors, accommodation, employment, and economic output.
-- [Research Design & Methods](http://127.0.0.1:5503/docs/reports/methodology.html): Data processing, source reconciliation, analytical decisions, and reproducibility.
+- [Overview](overview.qmd): The central narrative and principal findings.
+- [Analysis](analysis.qmd): Evidence and comparisons across visitors, accommodation, employment, and economic output.
+- [Research Design & Methods](methodology.qmd): Data processing, source reconciliation, analytical decisions, and reproducibility.

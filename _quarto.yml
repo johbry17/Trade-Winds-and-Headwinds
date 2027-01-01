@@ -37,11 +37,11 @@ website:
     left: "Data sources: USVIBER, FRED, BLS, BEA, U.S. Census Bureau, NPS, World Bank"
     center: "© <span id='copyright-year'>2026</span> Bryan C. Johns"
     right:
-      - text: Portfolio
+      - text: "{{< fa laptop-code >}} Portfolio"
         href: https://informedwanderer.com
-      - text: LinkedIn
+      - text: "{{< fa brands linkedin >}} LinkedIn"
         href: https://www.linkedin.com/in/b-johns/
-      - text: GitHub
+      - text: "{{< fa brands github >}} GitHub"
         href: https://github.com/johbry17
 
 format:
